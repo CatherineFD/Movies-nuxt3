@@ -1,0 +1,23 @@
+// Scrollbar
+::-webkit-scrollbar {
+  width: rem(4px);
+  height: rem(4px);
+}
+
+/* Стиль для дорожки прокрутки */
+::-webkit-scrollbar-track {
+  background: $white-true-translucent;
+  width: rem(4px);
+}
+
+/* Стиль ползунка */
+::-webkit-scrollbar-thumb {
+  background: $light-grey;
+  border-radius: rem(4px);
+}
+
+/* Стиль ползунка при наведении */
+::-webkit-scrollbar-thumb:hover {
+  background: $light-grey;
+  cursor: pointer;
+}

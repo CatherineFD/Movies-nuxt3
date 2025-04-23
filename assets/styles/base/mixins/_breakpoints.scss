@@ -1,0 +1,32 @@
+@import "../setting";
+
+@mixin desktop {
+  @media screen and (min-width: $desktop-medium) {
+    @content;
+  }
+}
+
+@mixin low-desktop {
+  @media screen and (max-width: $desktop-medium - 1px) {
+    @content;
+  }
+}
+
+@mixin tablet {
+  @media screen and (max-width: $low-desktop-width - 1px) {
+    @content;
+  }
+}
+
+@mixin mobile {
+  @media screen and (max-width: $tablet-width - 1px) {
+    @content;
+  }
+}
+
+@mixin small-mobile {
+  @media screen and (max-width: 360px){
+    @content;
+  }
+}
+

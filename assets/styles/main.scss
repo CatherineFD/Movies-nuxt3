@@ -1,0 +1,65 @@
+@import './base/_includes.scss';
+
+html {
+  font-size: 16px;
+
+  font-family: "Open Sans Condensed", Helvetica, Arial, sans-serif;
+  text-align: left;
+  background: $black-true;
+  color: $white-true;
+  background-size: cover;
+  min-height: 100vh;
+  height: 100%;
+
+  @include desktop {
+    $min-screen-width: 1200;
+    $default-screen-width: 1920;
+    $default-value: $root-font-size;
+    $min-value: #{$min-screen-width * $root-font-size / $default-screen-width};
+
+    @include css-lock($min-value, $default-value, $min-screen-width, $default-screen-width);
+  }
+
+  @include low-desktop {
+    $default-screen-width: 992;
+    $max-screen-width: 1199;
+    $default-value: $root-font-size;
+    $max-value: #{$max-screen-width * $default-value / $default-screen-width};
+
+    @include css-lock($default-value, $max-value, $default-screen-width, $max-screen-width);
+  }
+
+  @include tablet {
+    $default-screen-width: 768;
+    $max-screen-width: 991;
+    $default-value: $root-font-size;
+    $max-value: #{$max-screen-width * $default-value / $default-screen-width};
+
+    @include css-lock( $default-value, $max-value, $default-screen-width, $max-screen-width);
+  }
+
+  @include mobile {
+    $min-screen-width: 360;
+    $default-screen-width: 564;
+    $max-screen-width: 767;
+    $default-value: $root-font-size;
+    $min-value: #{$min-screen-width * $default-value / $default-screen-width};
+    $max-value: #{$max-screen-width * $default-value / $default-screen-width};
+
+    @include css-lock-full($min-value, $default-value, $max-value, $min-screen-width, $default-screen-width, $max-screen-width);
+  }
+}
+
+:root {
+  --black-true: #333333;
+  --white-true: #fff;
+
+  --black-translucent: #333333D8;
+  --white-true-translucent-60: #FFFFFF99;
+}
+
+.big-theatre {
+  color: $gold-true;
+}
+
+
