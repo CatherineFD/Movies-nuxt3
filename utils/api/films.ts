@@ -1,7 +1,7 @@
 import type { NitroFetchRequest, $Fetch } from 'nitropack';
-import type { IFilms } from '@/types/films';
+import type { IFilms, IFilm } from '@/types/films';
 
 export const apiFilms = <T>(fetch: $Fetch<T, NitroFetchRequest>) => ({
-	getById: (id: number) => fetch(`/films/${id}`),
+	getById: (id: string) => fetch<IFilm>(`/films/${id}`),
 	get: () => fetch<IFilms>('/films')
 })
