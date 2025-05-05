@@ -1,26 +1,34 @@
 <template>
-	<div v-if="infoFilm.nameRu" class="film-card">
-		<img class="film-card__img" :src="infoFilm.posterUrl" alt="">
+	<NuxtLink
+		v-if="infoFilm.nameRu"
+		:to="redirectTo"
+	>
+		<div class="film-card">
+			<img class="film-card__img" :src="infoFilm.posterUrl" alt="">
 
-		<div class="film-card__text">
-			<p class="film-card__name">{{infoFilm.nameRu}}</p>
+			<div class="film-card__text">
+				<p class="film-card__name">{{infoFilm.nameRu}}</p>
 
-			<div class="film-card__genres">
-				<p
-					v-for="genre in infoFilm.genres"
-					:key="genre.genre"
-					class="film-card__genre"
-				>{{genre.genre}}</p>
+				<div class="film-card__genres">
+					<p
+						v-for="genre in infoFilm.genres"
+						:key="genre.genre"
+						class="film-card__genre"
+					>{{genre.genre}}</p>
+				</div>
 			</div>
 		</div>
-
-	</div>
+	</NuxtLink>
 </template>
 
 <script setup lang="ts">
 import type { IFilm } from '@/types/films';
 
 const props = defineProps<{ infoFilm: IFilm }>();
+
+const redirectTo = computed(() => {
+	return `/films/${props.infoFilm.kinopoiskId}`;
+});
 </script>
 
 <style scoped lang="scss">
@@ -30,8 +38,8 @@ $b: '.film-card';
 	max-width: 100%;
 	padding: 15px;
 	border-radius: rem(22px);
-	background-color: #CCC;
-	color: $black-true;
+	border: 1px $gold-true solid;
+	color: $white-true;
 	display: flex;
 	flex-direction: column;
 	justify-content: space-between;
@@ -39,8 +47,8 @@ $b: '.film-card';
 	transition: all 0.3s ease-out;
 
 	&:hover {
-		transform: scale(1.05);
-		box-shadow: 0 0 20px 0 $white-true;
+		transform: scale(1.02);
+		box-shadow: 0 1px 3px rgba(209, 169, 84, 0.55), 0 1px 2px rgba(209, 169, 84, 0.18);
 	}
 
 	&__img {

@@ -4,7 +4,8 @@
 
 <template>
   <div>
-		<filter-film/>
+		<filter-panel/>
+		<the-header/>
 		<slot/>
 	</div>
 </template>

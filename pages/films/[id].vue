@@ -7,11 +7,15 @@ const route = useRoute();
 
 const { $api } = useNuxtApp();
 const id = computed(() => route.params.id as string);
-const { data } = useAsyncData(() => apiFilms($api).getById(id.value));
+const { data } = await useAsyncData(
+		`film${id.value}`,
+		() => apiFilms($api).getById(id.value));
 const film = computed(() => data.value);
 const showFullDescription = ref<boolean>(false);
 
-console.log(film);
+definePageMeta({
+	layout: 'detailed',
+})
 </script>
 
 <template>
@@ -60,7 +64,6 @@ $b: '.s-films';
 
 #{$b} {
 	position: relative;
-	padding-top: rem(40px);
 
 	&__content {
 		display: flex;

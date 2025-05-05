@@ -9,7 +9,7 @@ const { data } = useAsyncData(() => apiFilms($api).get());
 const films = computed(() => data.value ?? null);
 
 onMounted(() => {
-	console.log(data);
+ 
 })
 </script>
 
@@ -17,7 +17,11 @@ onMounted(() => {
 <div class="u-block-container">
 	<h1>Фильмы</h1>
 	<div class="container-films">
-		<film-card v-for="elem in films?.items" :key="elem.kinopoiskId" :info-film="elem"/>
+		<film-card
+			v-for="elem in films?.items"
+			:key="elem.kinopoiskId"
+			:info-film="elem"
+		/>
 	</div>
 </div>
 </template>

@@ -10,6 +10,15 @@ export default defineNuxtConfig({
     '@nuxt/fonts',
     '@nuxt/icon',
     '@nuxt/image',
+    '@nuxt/ui',
+    [
+      'nuxt-svgo',
+      {
+        componentPrefix: 'icon',
+        customComponent: 'BaseSvgInline',
+        global: false,
+      },
+    ],
   ],
   runtimeConfig: {
     public: {
@@ -18,6 +27,9 @@ export default defineNuxtConfig({
   },
   css: [
       '@/assets/styles/main.scss',
+  ],
+  plugins: [
+    '~/plugins/api'
   ],
   app: {
     head: {
@@ -33,7 +45,7 @@ export default defineNuxtConfig({
   },
   vite: {
     plugins: [
-      yaml()
+      yaml(),
     ],
     resolve: {
       alias: {
