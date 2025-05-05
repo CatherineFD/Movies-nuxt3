@@ -2,10 +2,11 @@
 import {useAsyncData} from "#app";
 import { apiFilms } from "~/utils/api/films";
 
-const { $api } = useNuxtApp();
+const { $api } = useNuxtApp()
+const filmsApi = apiFilms($api)
 
 // const data = await useAsyncData(() => api.films.getById(301))
-const { data } = useAsyncData(() => apiFilms($api).get());
+const { data } = useAsyncData(() => filmsApi.get());
 const films = computed(() => data.value ?? null);
 
 onMounted(() => {

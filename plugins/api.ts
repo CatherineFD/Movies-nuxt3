@@ -2,19 +2,17 @@ import { defineNuxtPlugin, useRuntimeConfig } from '#imports';
 
 export default defineNuxtPlugin(() => {
 	const {
-		public: { apiBase},
+		public: { apiBase, apiKey},
 	} = useRuntimeConfig();
 
 	const api = $fetch.create({
 		baseURL: apiBase,
-		...(import.meta.server
-			? {
+		...({
 				headers: {
-					'X-API-KEY': 'c3f7701e-8138-4975-9422-4ee77aedce63',
+					'X-API-KEY': apiKey,
 					'Content-Type': 'application/json',
 				},
-			}
-			: {})
+			})
 	});
 
 	return {

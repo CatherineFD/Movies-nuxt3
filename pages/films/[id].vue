@@ -5,13 +5,14 @@ import {formatterAge} from "~/utils/formatter";
 
 const route = useRoute();
 
-const { $api } = useNuxtApp();
+const { $api } = useNuxtApp()
+const filmsApi = apiFilms($api)
 const id = computed(() => route.params.id as string);
 const { data } = await useAsyncData(
 		`film${id.value}`,
-		() => apiFilms($api).getById(id.value));
+		() => filmsApi.getById(id.value));
 const film = computed(() => data.value);
-const showFullDescription = ref<boolean>(false);
+// const showFullDescription = ref<boolean>(false);
 
 definePageMeta({
 	layout: 'detailed',

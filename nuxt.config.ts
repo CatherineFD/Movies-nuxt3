@@ -22,14 +22,12 @@ export default defineNuxtConfig({
   ],
   runtimeConfig: {
     public: {
-      apiBase: process.env.NUXT_PUBLIC_API_BASE || '/api'
+      apiBase: process.env.NUXT_PUBLIC_API_BASE ?? '/api',
+      apiKey: process.env.NUXT_API_KEY ?? '',
     }
   },
   css: [
       '@/assets/styles/main.scss',
-  ],
-  plugins: [
-    '~/plugins/api'
   ],
   app: {
     head: {
