@@ -1,11 +1,10 @@
-@import './base/_includes.scss';
+@use "assets/styles/base/includes";
 @import 'tailwindcss';
 @import '@nuxt/ui';
 
 html {
   font-size: 16px;
-
-  font-family: "Open Sans Condensed", Helvetica, Arial, sans-serif;
+  font-family: "Geologica", Helvetica, Arial, sans-serif;
   text-align: left;
   background: $black-true;
   color: $white-true;
@@ -50,6 +49,10 @@ html {
 
     @include css-lock-full($min-value, $default-value, $max-value, $min-screen-width, $default-screen-width, $max-screen-width);
   }
+}
+
+body {
+  font-family: "Geologica", Helvetica, Arial, sans-serif;
 }
 
 :root {

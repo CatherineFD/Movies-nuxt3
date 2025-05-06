@@ -1,8 +1,9 @@
 <template>
-  <div>
-	<NuxtRouteAnnouncer />
-		<NuxtLayout>
-			<NuxtPage/>
+	<NuxtLayout>
+		<NuxtRouteAnnouncer />
+
+		<NuxtPage/>
 		</NuxtLayout>
-  </div>
 </template>
+<script setup lang="ts">
+</script>

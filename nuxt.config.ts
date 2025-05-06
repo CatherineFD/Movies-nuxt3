@@ -27,18 +27,16 @@ export default defineNuxtConfig({
     }
   },
   css: [
-      '@/assets/styles/main.scss',
+    'normalize.css',
+    '@/assets/styles/main.scss',
   ],
   app: {
     head: {
-      link: [
-        { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
-        { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: 'anonymous' },
-        { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css?family=Open Sans Condensed:300' },
-      ],
+      link: [],
     },
   },
   typescript: {
+    strict: true,
     typeCheck: true
   },
   vite: {
