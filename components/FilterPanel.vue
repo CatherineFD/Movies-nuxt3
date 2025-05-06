@@ -1,35 +1,5 @@
 <script setup lang="ts">
-
-interface IFilter {
-	countries: ISort[],
-	genres: ISort[],
-	order: ISort[],
-	type:  ISort[],
-	ratingFrom: number,
-	ratingTo: number,
-	yearFrom: number,
-	yearTo: number,
-	keyWord: string,
-	page: number,
-}
-
-interface ISelectedFilter {
-	country: number,
-	genres: number,
-	order: string,
-	type:  string,
-	ratingFrom: number,
-	ratingTo: number,
-	yearFrom: number,
-	yearTo: number,
-	keyWord: string,
-	page: number,
-}
-
-interface ISort {
-	value: number | string,
-	label: string,
-}
+import type { IFilter, ISelectedFilter } from '@/types/sort';
 
 const sortData = ref<IFilter>({
 	countries: [{value: 0, label: 'все'},{value: 1, label: 'США'}, {value: 2, label: 'США'}],
@@ -54,11 +24,12 @@ const sortData = ref<IFilter>({
 	page: 1
 });
 
+
 const filterValue = ref<ISelectedFilter>({
-	country: 0,
-	genres: 0,
-	order: '',
-	type: '',
+	country: {value: 0, label: 'все'},
+	genres: {value: 1, label: 'Драма'},
+	order: {value: 'RATING', label: 'По рейтингу'},
+	type: {value: 'FILM', label: 'Фильм'},
 	ratingFrom: 0,
 	ratingTo: 0,
 	yearFrom: 0,
@@ -82,10 +53,35 @@ const filterValue = ref<ISelectedFilter>({
 		</base-button>
 	</div>
 	<div class="filter-panel__content">
-		<USelect
+<!--		<USelect-->
+<!--				v-model="filterValue.country"-->
+<!--				:items="sortData.countries"-->
+<!--				class="w-full rounded-lg bg-gray-100 text-sm"-->
+<!--		/>-->
+		<base-select
 				v-model="filterValue.country"
-				:items="sortData.countries"
-				class="w-full rounded-lg bg-gray-100 text-sm"
+				:options="sortData.countries"
+		/>
+
+		<base-select
+				v-model="filterValue.genres"
+				:options="sortData.genres"
+		/>
+
+		<base-select
+				v-model="filterValue.order"
+				:options="sortData.order"
+		/>
+
+		<base-select
+				v-model="filterValue.type"
+				:options="sortData.type"
+		/>
+
+		<base-slider
+				v-model="filterValue.ratingFrom"
+				:min-value="sortData.ratingFrom"
+				:max-value="sortData.ratingTo"
 		/>
 	</div>
 </div>
@@ -114,6 +110,10 @@ $b: '.filter-panel';
 		height: 100%;
 		padding: rem(15px);
 		margin-top: rem(20px);
+
+		> * :not(:last-child) {
+			margin-bottom: rem(20px);
+		}
 	}
 }
 </style>
