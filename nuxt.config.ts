@@ -20,6 +20,8 @@ export default defineNuxtConfig({
       },
     ],
   ],
+  ui: {
+  },
   runtimeConfig: {
     public: {
       apiBase: process.env.NUXT_PUBLIC_API_BASE ?? '/api',
@@ -27,7 +29,6 @@ export default defineNuxtConfig({
     }
   },
   css: [
-    'normalize.css',
     '@/assets/styles/main.scss',
   ],
   app: {

@@ -82,7 +82,11 @@ const filterValue = ref<ISelectedFilter>({
 		</base-button>
 	</div>
 	<div class="filter-panel__content">
-		<USelect v-model="filterValue.country" :items="sortData.countries" class="w-48" />
+		<USelect
+				v-model="filterValue.country"
+				:items="sortData.countries"
+				class="w-full rounded-lg bg-gray-100 text-sm"
+		/>
 	</div>
 </div>
 </template>
@@ -94,7 +98,7 @@ $b: '.filter-panel';
 	position: fixed;
 	left: 0;
 	right: 0;
-	max-width: 300px;
+	max-width: 250px;
 	background-color: #333333BF;
 	width: 100%;
 	height: 100%;
@@ -109,6 +113,7 @@ $b: '.filter-panel';
 		font-size: rem(26px);
 		height: 100%;
 		padding: rem(15px);
+		margin-top: rem(20px);
 	}
 }
 </style>

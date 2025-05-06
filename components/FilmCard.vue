@@ -45,6 +45,7 @@ $b: '.film-card';
 	justify-content: space-between;
 	cursor: pointer;
 	transition: all 0.3s ease-out;
+	height: 100%;
 
 	&:hover {
 		transform: scale(1.02);
@@ -72,6 +73,7 @@ $b: '.film-card';
 		line-height: 100%;
 		display: flex;
 		align-items: center;
+		flex-wrap: wrap;
 	}
 
 	&__genre {
