@@ -5,7 +5,7 @@
 <template>
 	<header class="u-block-container the-header">
 
-		 <div class="the-header__logo"><NuxtLink to="/">Лого</NuxtLink></div>
+		 <div class="the-header__logo font-base"><NuxtLink to="/">Лого</NuxtLink></div>
 	</header>
 </template>
 

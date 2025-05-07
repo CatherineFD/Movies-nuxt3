@@ -28,6 +28,7 @@ $b: '.base-button';
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
+	flex-shrink: 0;
 
 	&:hover {
 		box-shadow: 0 1px 3px rgba(209, 169, 84, 0.55), 0 1px 2px rgba(209, 169, 84, 0.18);

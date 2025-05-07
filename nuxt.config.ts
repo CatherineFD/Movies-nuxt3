@@ -30,6 +30,7 @@ export default defineNuxtConfig({
   },
   css: [
     '@/assets/styles/main.scss',
+    '@/assets/css/main.css'
   ],
   app: {
     head: {

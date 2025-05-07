@@ -15,7 +15,7 @@ onMounted(() => {
 </script>
 
 <template>
-<div class="u-block-container">
+<div class="u-block-container bg--background">
 	<h1>Фильмы</h1>
 	<div class="container-films">
 		<film-card

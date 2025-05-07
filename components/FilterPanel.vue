@@ -40,13 +40,13 @@ const filterValue = ref<ISelectedFilter>({
 </script>
 
 <template>
-<div class="filter-panel">
+<div class="filter-panel bg-green-200">
 	<div>
 		<base-button>
 			Сбросить все
 
 			<IconClose
-					class="the-header__logo z-1 w-22 h-full"
+					class="the-header__logo z-1 w-full"
 					name="close"
 					tag="span"
 			/>
@@ -100,6 +100,7 @@ $b: '.filter-panel';
 	height: 100%;
 	padding-top: rem(20px);
 	padding-left: rem(20px);
+	padding-right: rem(20px);
 
 
 	&__content {
