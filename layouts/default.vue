@@ -4,7 +4,6 @@
 
 <template>
   <div>
-		<filter-panel/>
 		<the-header/>
 		<slot/>
 	</div>

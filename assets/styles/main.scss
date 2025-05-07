@@ -9,7 +9,8 @@ html {
   background-size: cover;
   min-height: 100vh;
   height: 100%;
-
+  @apply font-base !important;
+  
   @include desktop {
     $min-screen-width: 1200;
     $default-screen-width: 1920;

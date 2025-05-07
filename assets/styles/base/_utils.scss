@@ -8,6 +8,7 @@
   width: 100%;
   margin-right: auto;
   margin-left: auto;
+  margin-top: rem(20px);
 
   @include low-desktop {
     max-width: rem(690px);

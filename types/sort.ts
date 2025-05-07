@@ -1,5 +1,5 @@
 export interface ISort {
-	value: number | string,
+	value: string,
 	label: string,
 }
 

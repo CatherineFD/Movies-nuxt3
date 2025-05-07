@@ -38,7 +38,7 @@ $b: '.film-card';
 	max-width: 100%;
 	padding: 15px;
 	border-radius: rem(22px);
-	border: 1px $gold-true solid;
+	border: 1px $bg-accent solid;
 	color: $white-true;
 	display: flex;
 	flex-direction: column;
@@ -49,7 +49,7 @@ $b: '.film-card';
 
 	&:hover {
 		transform: scale(1.02);
-		box-shadow: 0 1px 3px rgba(209, 169, 84, 0.55), 0 1px 2px rgba(209, 169, 84, 0.18);
+		box-shadow: 0 1px 3px $bg-accent, 0 1px 2px $bg-accent-18;
 	}
 
 	&__img {

@@ -1,9 +1,14 @@
 <script setup lang="ts">
 import type { IFilter, ISelectedFilter } from '@/types/sort';
+import { apiFilms } from "@/utils/api/films";
+
+const { $api } = useNuxtApp();
+const filmsApi = apiFilms($api);
+
 
 const sortData = ref<IFilter>({
-	countries: [{value: 0, label: 'все'},{value: 1, label: 'США'}, {value: 2, label: 'США'}],
-	genres: [{value: 1, label: 'Драма'}, {value: 2, label: 'Комедия'}],
+	countries: [{value: '0', label: 'все'},{value: '1', label: 'США'}, {value: '2', label: 'США'}],
+	genres: [{value: '1', label: 'Драма'}, {value:'2', label: 'Комедия'}],
 	order: [
 		{value: 'RATING', label: 'По рейтингу'},
 		{value: 'NUM_VOTE', label: 'По количеству голосов'},
@@ -26,8 +31,8 @@ const sortData = ref<IFilter>({
 
 
 const filterValue = ref<ISelectedFilter>({
-	country: {value: 0, label: 'все'},
-	genres: {value: 1, label: 'Драма'},
+	country: {value: '0', label: 'все'},
+	genres: {value: '1', label: 'Драма'},
 	order: {value: 'RATING', label: 'По рейтингу'},
 	type: {value: 'FILM', label: 'Фильм'},
 	ratingFrom: 0,
@@ -37,6 +42,27 @@ const filterValue = ref<ISelectedFilter>({
 	keyWord: '',
 	page: 0
 });
+
+const getFilteredFilms = ():void => {
+	filmsApi.getFilteredFilms(
+			filterValue.value.order.value,
+			filterValue.value.type.value,
+			filterValue.value.ratingFrom,
+			filterValue.value.ratingTo,
+			filterValue.value.yearFrom, filterValue.value.yearTo, filterValue.value.page
+	).then(r => {
+		console.log(r);
+	})
+};
+
+watch(
+		filterValue,
+		() => {
+			console.log(filterValue.value);
+			getFilteredFilms();
+		},
+		{deep: true}
+);
 </script>
 
 <template>
@@ -46,7 +72,7 @@ const filterValue = ref<ISelectedFilter>({
 			Сбросить все
 
 			<IconClose
-					class="the-header__logo z-1 w-full"
+					class="button__icon z-1 w-1 ml-1"
 					name="close"
 					tag="span"
 			/>
@@ -78,11 +104,11 @@ const filterValue = ref<ISelectedFilter>({
 				:options="sortData.type"
 		/>
 
-		<base-slider
-				v-model="filterValue.ratingFrom"
-				:min-value="sortData.ratingFrom"
-				:max-value="sortData.ratingTo"
-		/>
+<!--		<base-slider-->
+<!--				v-model="filterValue.ratingFrom"-->
+<!--				:min-value="sortData.ratingFrom"-->
+<!--				:max-value="sortData.ratingTo"-->
+<!--		/>-->
 	</div>
 </div>
 </template>
@@ -95,7 +121,6 @@ $b: '.filter-panel';
 	left: 0;
 	right: 0;
 	max-width: 250px;
-	background-color: #333333BF;
 	width: 100%;
 	height: 100%;
 	padding-top: rem(20px);
@@ -104,8 +129,8 @@ $b: '.filter-panel';
 
 
 	&__content {
-		box-shadow: 0 1px 10px rgba(209, 169, 84, 0.55),
-		0 1px 5px rgba(209, 169, 84, 0.18);
+		box-shadow: 0 1px 10px $bg-accent,
+		0 1px 5px $bg-accent-18;
 		border-radius: rem(15px);
 		font-size: rem(26px);
 		height: 100%;
@@ -116,5 +141,9 @@ $b: '.filter-panel';
 			margin-bottom: rem(20px);
 		}
 	}
+}
+
+.button__icon {
+	margin-left: rem(10px);
 }
 </style>
