@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type {IFilter, IRequestFilter, ISelectedFilter} from '@/types/sort';
+import type {IFilter, ISelectedFilter} from '@/types/sort';
 import { apiFilms } from "@/utils/api/films";
 import BaseSlider from "~/components/BaseSlider.vue";
 import { formatterRequestToDataFilters } from '@/utils/formatter';
@@ -7,28 +7,26 @@ import { formatterRequestToDataFilters } from '@/utils/formatter';
 const { $api } = useNuxtApp();
 const filmsApi = apiFilms($api);
 
+const emit = defineEmits(['update-films']);
+
 const { data } = await useAsyncData(() => filmsApi.getFilters());
 
-const responseFilter = formatterRequestToDataFilters(data.value);
-console.log(responseFilter)
-
 const defaultFilter = ref<ISelectedFilter>({
-	country: {value: '0', label: 'все'},
-	genres: {value: '1', label: 'Драма'},
-	order: {value: 'RATING', label: 'По рейтингу'},
-	type: {value: 'FILM', label: 'Фильм'},
+	country: {value: '', label: 'все'},
+	genres: {value: '', label: 'Драма'},
+	order: {value: '', label: 'По рейтингу'},
+	type: {value: '', label: 'Фильм'},
 	ratingFrom: 0,
 	ratingTo: 0,
 	yearFrom: 0,
 	yearTo: 0,
 	keyWord: '',
-	page: 0
 });
 
 
 const sortData = ref<IFilter>({
-	countries: [],
-	genres: [],
+	countries: [{value: '', label: 'Все'}],
+	genres: [{value: '', label: 'Все'}],
 	order: [
 		{value: 'RATING', label: 'По рейтингу'},
 		{value: 'NUM_VOTE', label: 'По количеству голосов'},
@@ -46,22 +44,23 @@ const sortData = ref<IFilter>({
 	yearFrom: 1000,
 	yearTo: 3000,
 	keyWord: 'word',
-	page: 1
 });
 
 
 const filterValue = ref<ISelectedFilter>({ ...defaultFilter.value });
 
 const getFilteredFilms = ():void => {
-	filmsApi.getFilteredFilms(
-			filterValue.value.order.value,
-			filterValue.value.type.value,
-			filterValue.value.ratingFrom,
-			filterValue.value.ratingTo,
-			filterValue.value.yearFrom, filterValue.value.yearTo, filterValue.value.page
-	).then(r => {
-		console.log(r);
-	})
+	emit('update-films',
+		{country: filterValue.value.country?.value,
+					genre: filterValue.value.genres?.value,
+			order: filterValue.value.order?.value,
+			type: filterValue.value.type?.value,
+			ratingFrom: filterValue.value.ratingFrom,
+			ratingTo: filterValue.value.ratingTo,
+			yearFrom: filterValue.value.yearFrom,
+			yearTo: filterValue.value.yearTo,
+			}
+	);
 };
 
 const clearFilter = (): void => {
@@ -71,7 +70,7 @@ const clearFilter = (): void => {
 watch(
 		filterValue,
 		() => {
-			console.log(filterValue.value);
+			// console.log(filterValue.value);
 			getFilteredFilms();
 		},
 		{ deep: true }
@@ -170,6 +169,8 @@ $b: '.filter-panel';
 	padding-top: rem(20px);
 	padding-left: rem(20px);
 	padding-right: rem(20px);
+	background-color: $bg-main;
+	z-index: 10;
 
 
 	&__content {

@@ -59,3 +59,14 @@ export interface ICountry {
 export interface IGenres {
 	genre: string
 }
+
+export interface IFilterRequest {
+	country: string,
+	genre: string,
+	order: string,
+	type: string,
+	ratingFrom: number,
+	ratingTo: number,
+	yearFrom: number,
+	yearTo: number,
+}

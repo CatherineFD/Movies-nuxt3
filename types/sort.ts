@@ -13,7 +13,6 @@ export interface IFilter {
 	yearFrom: number,
 	yearTo: number,
 	keyWord: string,
-	page: number,
 }
 
 export interface ISelectedFilter {
@@ -26,7 +25,6 @@ export interface ISelectedFilter {
 	yearFrom: number,
 	yearTo: number,
 	keyWord: string,
-	page: number,
 }
 
 export interface IRequestFilter {

@@ -6,13 +6,13 @@ const props = defineProps<{
 	options: ISort[]
 }>();
 
-const value = defineModel<ISort>();
+const model = defineModel<ISort>();
 </script>
 
 <template>
 	<multiselect
 			id="single-select-object"
-			v-model="value"
+			v-model="model"
 			:options="props.options"
 			:internal-search="true"
 			track-by="id"

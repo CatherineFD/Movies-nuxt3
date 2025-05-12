@@ -5,13 +5,15 @@ export const apiFilms = (api: typeof $fetch) => ({
 	getById: (id: string) => api<IFilm>(`/films/${id}`),
 	get: () => api<IFilms>('/films'),
 	getFilteredFilms: (
-		order: string,
-		type: string,
-		ratingFrom: number,
-		ratingTo: number,
-		yearFrom: number,
-		yearTo: number,
-		page: number) =>
-		api<IFilms>(`/films?order=${order}&type=${type}&ratingFrom=${ratingFrom}&ratingTo=${ratingTo}&yearFrom=${yearFrom}&yearTo=${yearTo}&page=${page}`),
+		idCountry: string = '',
+		idGenre: string = '',
+		order: string = '',
+		type: string = '',
+		ratingFrom: number = 0,
+		ratingTo: number = 10,
+		yearFrom: number = 1000,
+		yearTo: number = 3000,
+		page: number = 1) =>
+		api<IFilms>(`/films?countries=${idCountry}&genres=${idGenre}&order=${order}&type=${type}&ratingFrom=${ratingFrom}&ratingTo=${ratingTo}&yearFrom=${yearFrom}&yearTo=${yearTo}&page=${page}`),
 	getFilters: () => api<IRequestFilter>('films/filters')
 })
