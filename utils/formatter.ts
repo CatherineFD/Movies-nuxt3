@@ -8,7 +8,14 @@ export function formatterJoinString(words: string[] | undefined): string {
 	return words ? words.join(', ') : '';
 }
 
-export function formatterRequestToDataCountries(requestCountries: IRequestFilter): ISort[] {
+interface IFormatterFilters {
+	counties: ISort[],
+	genres: ISort[]
+}
+
+export function formatterRequestToDataFilters(requestCountries: IRequestFilter | undefined | null): IFormatterFilters {
+	if (!requestCountries) return {counties: [], genres: []};
+
 	const countries: ISort[] = requestCountries.countries.map((item: IRequestFilterCountry) => {
 		return {value: String(item.id), label: item.country};
 	});
@@ -17,9 +24,5 @@ export function formatterRequestToDataCountries(requestCountries: IRequestFilter
 		return {value: String(item.id), label: item.genre}
 	});
 
-	console.log(countries);
-	console.log(genres);
-
-
-	return []
+	return { counties: countries, genres: genres }
 }

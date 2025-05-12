@@ -1,13 +1,16 @@
 <script setup lang="ts">
-import type { IFilter, ISelectedFilter } from '@/types/sort';
+import type {IFilter, IRequestFilter, ISelectedFilter} from '@/types/sort';
 import { apiFilms } from "@/utils/api/films";
 import BaseSlider from "~/components/BaseSlider.vue";
-import { formatterRequestToDataCountries } from '@/utils/formatter';
+import { formatterRequestToDataFilters } from '@/utils/formatter';
 
 const { $api } = useNuxtApp();
 const filmsApi = apiFilms($api);
 
 const { data } = await useAsyncData(() => filmsApi.getFilters());
+
+const responseFilter = formatterRequestToDataFilters(data.value);
+console.log(responseFilter)
 
 const defaultFilter = ref<ISelectedFilter>({
 	country: {value: '0', label: 'все'},
@@ -24,8 +27,8 @@ const defaultFilter = ref<ISelectedFilter>({
 
 
 const sortData = ref<IFilter>({
-	countries: [{value: '0', label: 'все'},{value: '1', label: 'США'}, {value: '2', label: 'США'}],
-	genres: [{value: '1', label: 'Драма'}, {value:'2', label: 'Комедия'}],
+	countries: [],
+	genres: [],
 	order: [
 		{value: 'RATING', label: 'По рейтингу'},
 		{value: 'NUM_VOTE', label: 'По количеству голосов'},
@@ -74,13 +77,17 @@ watch(
 		{ deep: true }
 );
 
-onMounted(() => {
-	filmsApi.getFilters()
-			.then((r) => {
-				console.log(r	);
-				formatterRequestToDataCountries(r);
-			})
-})
+watchEffect(() => {
+	if (data.value) {
+		const responseFilter = formatterRequestToDataFilters(data.value);
+		sortData.value = {
+			...sortData.value,
+			countries: [...responseFilter.counties],
+			genres: [...responseFilter.genres],
+		};
+	}
+});
+
 </script>
 
 <template>
@@ -116,8 +123,6 @@ onMounted(() => {
 				v-model="filterValue.order"
 				:options="sortData.order"
 		/>
-
-		{{filterValue.order}}
 
 		<base-select
 				v-model="filterValue.type"
