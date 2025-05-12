@@ -147,11 +147,11 @@ watchEffect(() => {
 <!--				v-model="filterValue.yearTo"-->
 <!--				:placeholder="'года до'"-->
 <!--		/>-->
-		<base-slider
-				v-model="filterValue.ratingFrom"
-				:min-value="sortData.ratingFrom"
-				:max-value="sortData.ratingTo"
-		/>
+<!--		<base-slider-->
+<!--				v-model="filterValue.ratingFrom"-->
+<!--				:min-value="sortData.ratingFrom"-->
+<!--				:max-value="sortData.ratingTo"-->
+<!--		/>-->
 	</div>
 </div>
 </template>

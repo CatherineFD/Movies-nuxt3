@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import InputText from 'primevue/inputtext';
+
 
 const props = withDefaults(defineProps<{
 	placeholder: string
@@ -11,13 +11,7 @@ const model = defineModel<string>();
 
 <template>
 	<div>
-		<InputText
-				v-model="model"
-				name="username"
-				:type="typeValue"
-				:placeholder="placeholder"
-				class="base-input"
-		/>
+
 	</div>
 </template>
 
