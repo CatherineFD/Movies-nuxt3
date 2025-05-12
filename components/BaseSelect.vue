@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import Multiselect from "vue-multiselect";
-import type { ISort } from '@/types/sort';
+import type { ISort } from '~/types/sort';
 
 const props = defineProps<{
 	options: ISort[]
@@ -35,7 +35,7 @@ const value = defineModel<ISort>();
 	</multiselect>
 </template>
 
-<style src="vue-multiselect/dist/vue-multiselect.min.css"></style>
+<style src="../node_modules/vue-multiselect/dist/vue-multiselect.min.css"></style>
 <style lang="scss">
 :deep .multiselect {
 	background-color: transparent;

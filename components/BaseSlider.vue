@@ -1,17 +1,16 @@
 <script setup lang="ts">
-const props = defineProps<{
-	minValue: number, maxValue: number
-}>();
+import Slider from 'primevue/slider';
+
+
+// const props = defineProps<{
+// 	minValue: string, maxValue: string
+// }>();
 
 const model = defineModel<number>();
 </script>
 
 <template>
-	<USlider
-			:min="minValue"
-			:max="maxValue"
-			v-model="model"
-	/>
+	<Slider v-model="model" range class="w-56" />
 </template>
 
 <style scoped lang="scss">

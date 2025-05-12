@@ -1,9 +1,26 @@
 <script setup lang="ts">
 import type { IFilter, ISelectedFilter } from '@/types/sort';
 import { apiFilms } from "@/utils/api/films";
+import BaseSlider from "~/components/BaseSlider.vue";
+import { formatterRequestToDataCountries } from '@/utils/formatter';
 
 const { $api } = useNuxtApp();
 const filmsApi = apiFilms($api);
+
+const { data } = await useAsyncData(() => filmsApi.getFilters());
+
+const defaultFilter = ref<ISelectedFilter>({
+	country: {value: '0', label: 'все'},
+	genres: {value: '1', label: 'Драма'},
+	order: {value: 'RATING', label: 'По рейтингу'},
+	type: {value: 'FILM', label: 'Фильм'},
+	ratingFrom: 0,
+	ratingTo: 0,
+	yearFrom: 0,
+	yearTo: 0,
+	keyWord: '',
+	page: 0
+});
 
 
 const sortData = ref<IFilter>({
@@ -30,18 +47,7 @@ const sortData = ref<IFilter>({
 });
 
 
-const filterValue = ref<ISelectedFilter>({
-	country: {value: '0', label: 'все'},
-	genres: {value: '1', label: 'Драма'},
-	order: {value: 'RATING', label: 'По рейтингу'},
-	type: {value: 'FILM', label: 'Фильм'},
-	ratingFrom: 0,
-	ratingTo: 0,
-	yearFrom: 0,
-	yearTo: 0,
-	keyWord: '',
-	page: 0
-});
+const filterValue = ref<ISelectedFilter>({ ...defaultFilter.value });
 
 const getFilteredFilms = ():void => {
 	filmsApi.getFilteredFilms(
@@ -55,24 +61,36 @@ const getFilteredFilms = ():void => {
 	})
 };
 
+const clearFilter = (): void => {
+	filterValue.value = { ...defaultFilter.value };
+};
+
 watch(
 		filterValue,
 		() => {
 			console.log(filterValue.value);
 			getFilteredFilms();
 		},
-		{deep: true}
+		{ deep: true }
 );
+
+onMounted(() => {
+	filmsApi.getFilters()
+			.then((r) => {
+				console.log(r	);
+				formatterRequestToDataCountries(r);
+			})
+})
 </script>
 
 <template>
 <div class="filter-panel bg-green-200">
 	<div>
-		<base-button>
+		<base-button @click="clearFilter">
 			Сбросить все
 
 			<IconClose
-					class="button__icon z-1 w-1 ml-1"
+					class="button__icon z-1 w-0.5 ml-1"
 					name="close"
 					tag="span"
 			/>
@@ -99,16 +117,37 @@ watch(
 				:options="sortData.order"
 		/>
 
+		{{filterValue.order}}
+
 		<base-select
 				v-model="filterValue.type"
 				:options="sortData.type"
 		/>
 
-<!--		<base-slider-->
+<!--		<base-input-->
 <!--				v-model="filterValue.ratingFrom"-->
-<!--				:min-value="sortData.ratingFrom"-->
-<!--				:max-value="sortData.ratingTo"-->
+<!--				:placeholder="'рейтинг от'"-->
 <!--		/>-->
+
+<!--		<base-input-->
+<!--				v-model="filterValue.ratingTo"-->
+<!--				:placeholder="'рейтинг до'"-->
+<!--		/>-->
+
+<!--		<base-input-->
+<!--				v-model="filterValue.yearFrom"-->
+<!--				:placeholder="'года от'"-->
+<!--		/>-->
+
+<!--		<base-input-->
+<!--				v-model="filterValue.yearTo"-->
+<!--				:placeholder="'года до'"-->
+<!--		/>-->
+		<base-slider
+				v-model="filterValue.ratingFrom"
+				:min-value="sortData.ratingFrom"
+				:max-value="sortData.ratingTo"
+		/>
 	</div>
 </div>
 </template>

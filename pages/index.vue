@@ -7,11 +7,8 @@ const filmsApi = apiFilms($api)
 
 // const data = await useAsyncData(() => api.films.getById(301))
 const { data } = useAsyncData(() => filmsApi.get());
-const films = computed(() => data.value ?? null);
 
-onMounted(() => {
- 
-})
+const films = computed(() => data.value ?? null);
 </script>
 
 <template>
