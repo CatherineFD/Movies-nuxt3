@@ -13,6 +13,12 @@ export default defineNuxtConfig({
       global: false,
     },
   ]],
+  components: [
+    {
+      path: '~/components',
+      pathPrefix: false,
+    },
+  ],
   runtimeConfig: {
     public: {
       apiBase: process.env.NUXT_PUBLIC_API_BASE ?? '/api',

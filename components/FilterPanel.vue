@@ -119,22 +119,22 @@ watchEffect(() => {
 				:label="'Поиск по ключевому слову'"
 		/>
 
-		<u-i-select
+		<base-select
 				v-model="filterValue.country"
 				:options="sortData.countries"
 		/>
 
-		<u-i-select
+		<base-select
 				v-model="filterValue.genres"
 				:options="sortData.genres"
 		/>
 
-		<u-i-select
+		<base-select
 				v-model="filterValue.order"
 				:options="sortData.order"
 		/>
 
-		<u-i-select
+		<base-select
 				v-model="filterValue.type"
 				:options="sortData.type"
 		/>

@@ -45,6 +45,9 @@ onMounted(() => {
 					:info-film="elem"
 				/>
 			</div>
+
+<!--			<base-pagination v-model="page" :total-page="5"/>-->
+			
 		</div>
 	</div>
 </template>
