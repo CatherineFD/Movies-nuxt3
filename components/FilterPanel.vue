@@ -112,11 +112,11 @@ watchEffect(() => {
 		</base-button>
 	</div>
 	<div class="filter-panel__content">
-<!--		<USelect-->
-<!--				v-model="filterValue.country"-->
-<!--				:items="sortData.countries"-->
-<!--				class="w-full rounded-lg bg-gray-100 text-sm"-->
-<!--		/>-->
+		<base-input
+				v-model="filterValue.keyWord"
+				:placeholder="'Ключевое слово...'"
+		/>
+
 		<base-select
 				v-model="filterValue.country"
 				:options="sortData.countries"
