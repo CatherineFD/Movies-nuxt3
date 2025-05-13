@@ -16,13 +16,20 @@ interface IFormatterFilters {
 export function formatterRequestToDataFilters(requestCountries: IRequestFilter | undefined | null): IFormatterFilters {
 	if (!requestCountries) return {counties: [], genres: []};
 
-	const countries: ISort[] = requestCountries.countries.map((item: IRequestFilterCountry) => {
-		return {value: String(item.id), label: item.country};
-	});
+	const countries: ISort[] = [
+		{ value: ' ', label: 'все страны' },
+		...requestCountries.countries.map((item: IRequestFilterCountry) => ({
+			value: String(item.id),
+			label: item.country
+		}))
+	];
 
-	const genres: ISort[] = requestCountries.genres.map((item: IRequestFilterGenre) => {
-		return {value: String(item.id), label: item.genre}
-	});
+	const genres: ISort[] = [
+		{ value: ' ', label: 'все жанры' },
+		...requestCountries.genres.map((item: IRequestFilterGenre) => ({
+			value: String(item.id),
+			label: item.genre
+	}))];
 
 	return { counties: countries, genres: genres }
 }

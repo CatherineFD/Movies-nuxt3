@@ -4,13 +4,18 @@
 const props = withDefaults(defineProps<{
 	placeholder: string
 	typeValue?: string
-}>(), {typeValue: 'text'});
+	label?: string
+}>(), {typeValue: 'text', label: ''});
 
 const model = defineModel<string>();
 </script>
 
 <template>
 	<div class="base-input">
+		<label
+				v-if="label.length > 0"
+				class="base-input__label"
+		>{{ label }}</label>
 		<UInput
 				v-model="model"
 				:placeholder="placeholder"
@@ -40,6 +45,11 @@ $b: '.base-input';
 		color: $bg-main;
 		padding: rem(10px) rem(20px);
 		border-radius: rem(7px);
+		margin-bottom: rem(20px) !important;
+	}
+
+	span {
+		transform: translateY(-10%);
 	}
 
 	&__btn-clear {
@@ -52,6 +62,11 @@ $b: '.base-input';
 			width: 100%;
 			height: 100%;
 		}
+	}
+
+	&__label {
+		font-size: rem(12px);
+		margin-bottom: rem(10px) !important;
 	}
 }
 </style>

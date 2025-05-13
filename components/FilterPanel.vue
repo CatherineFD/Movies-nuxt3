@@ -52,17 +52,18 @@ const ratingSlider = ref<number[]>([defaultFilter.value.ratingFrom, defaultFilte
 const yearSlider = ref<number[]>([defaultFilter.value.yearFrom, defaultFilter.value.yearTo]);
 
 const getFilteredFilms = ():void => {
-	emit('update-films',
-		{country: filterValue.value.country?.value,
-					genre: filterValue.value.genres?.value,
+	setTimeout(() => {
+		emit('update-films', {
+			country: filterValue.value.country?.value,
+			genre: filterValue.value.genres?.value,
 			order: filterValue.value.order?.value,
 			type: filterValue.value.type?.value,
 			ratingFrom: filterValue.value.ratingFrom,
 			ratingTo: filterValue.value.ratingTo,
 			yearFrom: filterValue.value.yearFrom,
 			yearTo: filterValue.value.yearTo,
-			}
-	);
+		});
+	}, 3000);
 };
 
 const clearFilter = (): void => {
@@ -115,27 +116,48 @@ watchEffect(() => {
 		<base-input
 				v-model="filterValue.keyWord"
 				:placeholder="'Ключевое слово...'"
+				:label="'Поиск по ключевому слову'"
 		/>
 
-		<base-select
+		<u-i-select
 				v-model="filterValue.country"
 				:options="sortData.countries"
 		/>
 
-		<base-select
+		<u-i-select
 				v-model="filterValue.genres"
 				:options="sortData.genres"
 		/>
 
-		<base-select
+		<u-i-select
 				v-model="filterValue.order"
 				:options="sortData.order"
 		/>
 
-		<base-select
+		<u-i-select
 				v-model="filterValue.type"
 				:options="sortData.type"
 		/>
+
+<!--		<base-select-->
+<!--				v-model="filterValue.country"-->
+<!--				:options="sortData.countries"-->
+<!--		/>-->
+
+<!--		<base-select-->
+<!--				v-model="filterValue.genres"-->
+<!--				:options="sortData.genres"-->
+<!--		/>-->
+
+<!--		<base-select-->
+<!--				v-model="filterValue.order"-->
+<!--				:options="sortData.order"-->
+<!--		/>-->
+
+<!--		<base-select-->
+<!--				v-model="filterValue.type"-->
+<!--				:options="sortData.type"-->
+<!--		/>-->
 		<base-slider
 				v-model="ratingSlider"
 				:min-value="defaultFilter.ratingFrom"
@@ -158,7 +180,7 @@ watchEffect(() => {
 $b: '.filter-panel';
 
 #{$b} {
-	position: fixed;
+	position: absolute;
 	left: 0;
 	right: 0;
 	max-width: 250px;
