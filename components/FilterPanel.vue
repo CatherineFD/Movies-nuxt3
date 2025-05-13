@@ -18,8 +18,8 @@ const defaultFilter = ref<ISelectedFilter>({
 	type: {value: '', label: 'Фильм'},
 	ratingFrom: 0,
 	ratingTo: 10,
-	yearFrom: 0,
-	yearTo: 0,
+	yearFrom: 1920,
+	yearTo: 2050,
 	keyWord: '',
 });
 
@@ -49,6 +49,7 @@ const sortData = ref<IFilter>({
 const filterValue = ref<ISelectedFilter>({ ...defaultFilter.value });
 
 const ratingSlider = ref<number[]>([defaultFilter.value.ratingFrom, defaultFilter.value.ratingTo]);
+const yearSlider = ref<number[]>([defaultFilter.value.yearFrom, defaultFilter.value.yearTo]);
 
 const getFilteredFilms = ():void => {
 	emit('update-films',
@@ -77,6 +78,11 @@ watch(
 watch(ratingSlider, () => {
 	filterValue.value.ratingFrom = ratingSlider.value[0];
 	filterValue.value.ratingTo = ratingSlider.value[1];
+})
+
+watch(yearSlider, () => {
+	filterValue.value.yearFrom = yearSlider.value[0];
+	filterValue.value.yearTo = yearSlider.value[1];
 })
 
 watchEffect(() => {
@@ -132,9 +138,16 @@ watchEffect(() => {
 		/>
 		<base-slider
 				v-model="ratingSlider"
-				:min-value="0"
-				:max-value="10"
+				:min-value="defaultFilter.ratingFrom"
+				:max-value="defaultFilter.ratingTo"
 				:label="'Рейтинг'"
+		/>
+
+		<base-slider
+				v-model="yearSlider"
+				:min-value="defaultFilter.yearFrom"
+				:max-value="defaultFilter.yearTo"
+				:label="'Год'"
 		/>
 		
 	</div>
