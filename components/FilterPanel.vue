@@ -17,7 +17,7 @@ const defaultFilter = ref<ISelectedFilter>({
 	order: {value: '', label: 'По рейтингу'},
 	type: {value: '', label: 'Фильм'},
 	ratingFrom: 0,
-	ratingTo: 0,
+	ratingTo: 10,
 	yearFrom: 0,
 	yearTo: 0,
 	keyWord: '',
@@ -46,8 +46,9 @@ const sortData = ref<IFilter>({
 	keyWord: 'word',
 });
 
-
 const filterValue = ref<ISelectedFilter>({ ...defaultFilter.value });
+
+const ratingSlider = ref<number[]>([defaultFilter.value.ratingFrom, defaultFilter.value.ratingTo]);
 
 const getFilteredFilms = ():void => {
 	emit('update-films',
@@ -69,12 +70,14 @@ const clearFilter = (): void => {
 
 watch(
 		filterValue,
-		() => {
-			// console.log(filterValue.value);
-			getFilteredFilms();
-		},
+		() => { getFilteredFilms() },
 		{ deep: true }
 );
+
+watch(ratingSlider, () => {
+	filterValue.value.ratingFrom = ratingSlider.value[0];
+	filterValue.value.ratingTo = ratingSlider.value[1];
+})
 
 watchEffect(() => {
 	if (data.value) {
@@ -127,31 +130,13 @@ watchEffect(() => {
 				v-model="filterValue.type"
 				:options="sortData.type"
 		/>
-
-<!--		<base-input-->
-<!--				v-model="filterValue.ratingFrom"-->
-<!--				:placeholder="'рейтинг от'"-->
-<!--		/>-->
-
-<!--		<base-input-->
-<!--				v-model="filterValue.ratingTo"-->
-<!--				:placeholder="'рейтинг до'"-->
-<!--		/>-->
-
-<!--		<base-input-->
-<!--				v-model="filterValue.yearFrom"-->
-<!--				:placeholder="'года от'"-->
-<!--		/>-->
-
-<!--		<base-input-->
-<!--				v-model="filterValue.yearTo"-->
-<!--				:placeholder="'года до'"-->
-<!--		/>-->
-<!--		<base-slider-->
-<!--				v-model="filterValue.ratingFrom"-->
-<!--				:min-value="sortData.ratingFrom"-->
-<!--				:max-value="sortData.ratingTo"-->
-<!--		/>-->
+		<base-slider
+				v-model="ratingSlider"
+				:min-value="0"
+				:max-value="10"
+				:label="'Рейтинг'"
+		/>
+		
 	</div>
 </div>
 </template>
