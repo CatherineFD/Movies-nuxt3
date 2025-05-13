@@ -2,14 +2,13 @@
 
 html {
   font-size: 16px;
-  //font-family: "Geologica", Helvetica, Arial, sans-serif !important;
+  font-family: "Geologica", Helvetica, Arial, sans-serif !important;
   text-align: left;
   background: $bg-main;
   color: $text-main;
   background-size: cover;
   min-height: 100vh;
   height: 100%;
-  @apply font-base !important;
   
   @include desktop {
     $min-screen-width: 1200;
@@ -53,6 +52,8 @@ html {
 body {
   //font-family: "Geologica", Helvetica, Arial, sans-serif !important;
   //@apply font-base;
+  color: $text-main;
+  background: $bg-main;
 }
 
 

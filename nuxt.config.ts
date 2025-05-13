@@ -5,14 +5,14 @@ import {fileURLToPath, URL} from "node:url";
 export default defineNuxtConfig({
   compatibilityDate: '2024-11-01',
   devtools: { enabled: true },
-  modules: ['@nuxt/eslint', '@nuxt/fonts', '@nuxt/icon', '@nuxt/image', [
+  modules: ['@nuxt/eslint', '@nuxt/fonts', '@nuxt/icon', '@nuxt/image', '@nuxt/ui', [
     'nuxt-svgo',
     {
       componentPrefix: 'icon',
       customComponent: 'BaseSvgInline',
       global: false,
     },
-  ], '@nuxtjs/tailwindcss', '@nuxt/ui'],
+  ]],
   runtimeConfig: {
     public: {
       apiBase: process.env.NUXT_PUBLIC_API_BASE ?? '/api',
@@ -21,6 +21,7 @@ export default defineNuxtConfig({
   },
   css: [
     '@/assets/styles/main.scss',
+    '@/assets/css/main.css',
   ],
   app: {
     head: {
