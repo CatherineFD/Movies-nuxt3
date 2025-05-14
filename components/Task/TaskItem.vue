@@ -17,7 +17,9 @@ const showDetail = ref<boolean>(false);
 		<div class="task-item__static" @click="showDetail = !showDetail">
 			<p class="task-item__title task-item__title_static">{{ title }}</p>
 
-			<IconArrow class="task-item__icon"/>
+			<IconArrow
+					:class="['task-item__icon', {'task-item__icon_open': showDetail}]"
+			/>
 		</div>
 
 		<Transition>
@@ -26,24 +28,15 @@ const showDetail = ref<boolean>(false);
 				<p class="task-item__condition">{{ condition }}</p>
 
 				<p class="task-item__title">Данные на вход</p>
-				<code class="task-item__code">
-					{{ dataEntry }}
-				</code>
+				<task-code :code="dataEntry"/>
 
 				<p class="task-item__title">Вывод</p>
-				<code class="task-item__code">
-					{{ dataOutput }}
-				</code>
+				<task-code :code="dataOutput"/>
 
 				<p class="task-item__title">Результат</p>
-				<code class="task-item__code">
-					{{ runFunction(...params) }}
-				</code>
+				<task-code :code="runFunction(...params)"/>
 
 				<p class="task-item__title">Решение</p>
-<!--				<code class="task-item__code">-->
-<!--					{{ code }}-->
-<!--				</code>-->
 
 				<task-code
 						:code="code"
@@ -70,6 +63,11 @@ $b: '.task-item';
 		width: rem(23px);
 		height: rem(11px);
 		display: block;
+		transition: all 0.3s ease-out;
+
+		&_open {
+			transform: rotate(180deg);
+		}
 	}
 
 	&__static {

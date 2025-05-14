@@ -77,6 +77,7 @@ $b: '.task-copy';
 	position: relative;
 	border-radius: rem(4px);
 	background-color: #4a4a4a;
+	padding: rem(15px);
 
 	&_hide {
 		max-height: rem(60px);
@@ -103,7 +104,7 @@ $b: '.task-copy';
 	}
 
 	&__code {
-		padding: rem(2px) rem(4px);
+		padding: rem(10px);
 		font-family: monospace;
 		border-radius: rem(4px);
 		font-size: rem(16px);
