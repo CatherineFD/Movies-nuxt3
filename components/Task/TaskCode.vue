@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { copyToClipboard } from '@/utils/copy';
 
 const props = withDefaults(defineProps<{
 	code?: string,
@@ -6,18 +7,49 @@ const props = withDefaults(defineProps<{
 }>(), { code: '', hide: false });
 
 const show = ref<boolean>(false);
+const copy = ref<boolean>(false);
+const taskCopyEl = ref(null);
 
 const titleShowBtn = computed(() => show.value ? 'Скрыть': 'Показать больше');
+
+const openCode = () => {
+	show.value = !show.value;
+};
+
+const copyCode = () => {
+	copyToClipboard(props.code);
+	copy.value = true;
+
+	setTimeout(() => {
+		copy.value = false;
+	}, 5000);
+}
+
 </script>
 
 <template>
 	<div
+			ref="taskCopyEl"
 			:class="['task-copy',
 				{ 'task-copy_hide': hide },
 				{ 'task-copy_open': show }
-			]"
+		]"
 	>
-		<IconCopy class="task-copy__icon"/>
+		<UTooltip
+				v-model:open="copy"
+				text="Скопировано"
+				:ui="{
+					content: 'tooltip__content',
+					text: 'tooltip__text',
+					kbdsSize: 'tooltip__kbds'
+				}"
+		>
+			<IconCopy
+					class="task-copy__icon"
+					@click="copyCode"
+			/>
+		</UTooltip>
+
 		<code class="task-copy__code">
 			{{ code }}
 		</code>
@@ -25,7 +57,7 @@ const titleShowBtn = computed(() => show.value ? 'Скрыть': 'Показат
 		<div
 				v-if="hide"
 				class="task-copy__show"
-				@click="show = !show"
+				@click="openCode"
 		>
 			{{ titleShowBtn }}
 			<IconArrow
@@ -38,12 +70,13 @@ const titleShowBtn = computed(() => show.value ? 'Скрыть': 'Показат
 	</div>
 </template>
 
-<style scoped lang="scss">
+<style lang="scss">
 $b: '.task-copy';
 
 #{$b} {
 	position: relative;
 	border-radius: rem(4px);
+	background-color: #4a4a4a;
 
 	&_hide {
 		max-height: rem(60px);
@@ -70,7 +103,6 @@ $b: '.task-copy';
 	}
 
 	&__code {
-		background-color: #4a4a4a;
 		padding: rem(2px) rem(4px);
 		font-family: monospace;
 		border-radius: rem(4px);
@@ -107,6 +139,25 @@ $b: '.task-copy';
 		&_open {
 			transform: rotate(180deg);
 		}
+	}
+}
+
+.tooltip {
+	&__content {
+		background-color: #4a4a4a;
+
+		margin: 0;
+		height: rem(30px);
+	}
+
+	&__text {
+		color: $bg-accent;
+		font-size: rem(12px);
+		padding: rem(10px);
+	}
+
+	&__kbds {
+		height: rem(30px);
 	}
 }
 </style>
