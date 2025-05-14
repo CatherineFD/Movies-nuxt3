@@ -11,7 +11,6 @@ const value = ref(props.options[0].value);
 watch(value, () => {
 	model.value = props.options.find((item: ISort) => item.value === value.value);
 });
-
 </script>
 
 <template>

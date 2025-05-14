@@ -1,78 +1,18 @@
 <script setup lang="ts">
-import type {IFilter, ISelectedFilter} from '@/types/sort';
-import { apiFilms } from "@/utils/api/films";
 import BaseSlider from "~/components/Base/BaseSlider.vue";
-import { formatterRequestToDataFilters } from '@/utils/formatter';
+import { useFilterStore } from '@/store/filter';
 
-const { $api } = useNuxtApp();
-const filmsApi = apiFilms($api);
+const store = useFilterStore();
 
-const emit = defineEmits(['update-films']);
+const filterValue = computed(() => store.filterCurrent);
+const sortData = computed(() => store.sortData);
 
-const { data } = await useAsyncData(() => filmsApi.getFilters());
-
-const defaultFilter = ref<ISelectedFilter>({
-	country: {value: '', label: 'все'},
-	genres: {value: '', label: 'Драма'},
-	order: {value: '', label: 'По рейтингу'},
-	type: {value: '', label: 'Фильм'},
-	ratingFrom: 0,
-	ratingTo: 10,
-	yearFrom: 1920,
-	yearTo: 2050,
-	keyWord: '',
-});
-
-
-const sortData = ref<IFilter>({
-	countries: [{value: '', label: 'Все'}],
-	genres: [{value: '', label: 'Все'}],
-	order: [
-		{value: 'RATING', label: 'По рейтингу'},
-		{value: 'NUM_VOTE', label: 'По количеству голосов'},
-		{value: 'YEAR', label: 'По году'}
-	],
-	type:  [
-		{value: 'FILM', label: 'Фильм'},
-		{value: 'TV_SHOW', label: 'Тв шоу'},
-		{value: 'TV_SERIES', label: 'Сериал'},
-		{value: 'MINI_SERIES', label: 'Мини-сериал'},
-		{value: 'ALL', label: 'Сбросить'},
-	],
-	ratingFrom: 0,
-	ratingTo: 10,
-	yearFrom: 1000,
-	yearTo: 3000,
-	keyWord: 'word',
-});
-
-const filterValue = ref<ISelectedFilter>({ ...defaultFilter.value });
-
-const ratingSlider = ref<number[]>([defaultFilter.value.ratingFrom, defaultFilter.value.ratingTo]);
-const yearSlider = ref<number[]>([defaultFilter.value.yearFrom, defaultFilter.value.yearTo]);
-
-const getFilteredFilms = ():void => {
-	emit('update-films', {
-		country: filterValue.value.country?.value,
-		genre: filterValue.value.genres?.value,
-		order: filterValue.value.order?.value,
-		type: filterValue.value.type?.value,
-		ratingFrom: filterValue.value.ratingFrom,
-		ratingTo: filterValue.value.ratingTo,
-		yearFrom: filterValue.value.yearFrom,
-		yearTo: filterValue.value.yearTo,
-	});
-};
+const ratingSlider = ref<number[]>([filterValue.value.ratingFrom, filterValue.value.ratingTo]);
+const yearSlider = ref<number[]>([filterValue.value.yearFrom, filterValue.value.yearTo]);
 
 const clearFilter = (): void => {
-	filterValue.value = { ...defaultFilter.value };
+	store.clearFilter();
 };
-
-watch(
-		filterValue,
-		() => { getFilteredFilms() },
-		{ deep: true }
-);
 
 watch(ratingSlider, () => {
 	filterValue.value.ratingFrom = ratingSlider.value[0];
@@ -83,18 +23,6 @@ watch(yearSlider, () => {
 	filterValue.value.yearFrom = yearSlider.value[0];
 	filterValue.value.yearTo = yearSlider.value[1];
 })
-
-watchEffect(() => {
-	if (data.value) {
-		const responseFilter = formatterRequestToDataFilters(data.value);
-		sortData.value = {
-			...sortData.value,
-			countries: [...responseFilter.counties],
-			genres: [...responseFilter.genres],
-		};
-	}
-});
-
 </script>
 
 <template>
@@ -139,18 +67,17 @@ watchEffect(() => {
 
 		<base-slider
 				v-model="ratingSlider"
-				:min-value="defaultFilter.ratingFrom"
-				:max-value="defaultFilter.ratingTo"
+				:min-value="filterValue.ratingFrom"
+				:max-value="filterValue.ratingTo"
 				:label="'Рейтинг'"
 		/>
 
 		<base-slider
 				v-model="yearSlider"
-				:min-value="defaultFilter.yearFrom"
-				:max-value="defaultFilter.yearTo"
+				:min-value="filterValue.yearFrom"
+				:max-value="filterValue.yearTo"
 				:label="'Год'"
 		/>
-		
 	</div>
 </div>
 </template>

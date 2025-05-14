@@ -12,7 +12,7 @@ export default defineNuxtConfig({
       customComponent: 'BaseSvgInline',
       global: false,
     },
-  ]],
+  ], '@pinia/nuxt'],
   components: [
     {
       path: '~/components',

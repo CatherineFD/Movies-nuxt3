@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { topKFrequent, topKFrequentText } from '@/utils/tasks';
+import { topKFrequent, topKFrequentText } from '~/utils/tasks/tasks';
 
 const dataTask = reactive([
 	{

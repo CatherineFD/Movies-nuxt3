@@ -13,7 +13,8 @@ export const apiFilms = (api: typeof $fetch) => ({
 		ratingTo: number = 10,
 		yearFrom: number = 1000,
 		yearTo: number = 3000,
+		keyWord: string = '',
 		page: number = 1) =>
-		api<IFilms>(`/films?countries=${idCountry}&genres=${idGenre}&order=${order}&type=${type}&ratingFrom=${ratingFrom}&ratingTo=${ratingTo}&yearFrom=${yearFrom}&yearTo=${yearTo}&page=${page}`),
+		api<IFilms>(`/films?countries=${idCountry}&genres=${idGenre}&order=${order}&type=${type}&ratingFrom=${ratingFrom}&ratingTo=${ratingTo}&yearFrom=${yearFrom}&yearTo=${yearTo}&keyword=${keyWord}&page=${page}`),
 	getFilters: () => api<IRequestFilter>('films/filters')
 })
