@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type {IFilter, ISelectedFilter} from '@/types/sort';
 import { apiFilms } from "@/utils/api/films";
-import BaseSlider from "~/components/BaseSlider.vue";
+import BaseSlider from "~/components/Base/BaseSlider.vue";
 import { formatterRequestToDataFilters } from '@/utils/formatter';
 
 const { $api } = useNuxtApp();
@@ -52,18 +52,16 @@ const ratingSlider = ref<number[]>([defaultFilter.value.ratingFrom, defaultFilte
 const yearSlider = ref<number[]>([defaultFilter.value.yearFrom, defaultFilter.value.yearTo]);
 
 const getFilteredFilms = ():void => {
-	setTimeout(() => {
-		emit('update-films', {
-			country: filterValue.value.country?.value,
-			genre: filterValue.value.genres?.value,
-			order: filterValue.value.order?.value,
-			type: filterValue.value.type?.value,
-			ratingFrom: filterValue.value.ratingFrom,
-			ratingTo: filterValue.value.ratingTo,
-			yearFrom: filterValue.value.yearFrom,
-			yearTo: filterValue.value.yearTo,
-		});
-	}, 3000);
+	emit('update-films', {
+		country: filterValue.value.country?.value,
+		genre: filterValue.value.genres?.value,
+		order: filterValue.value.order?.value,
+		type: filterValue.value.type?.value,
+		ratingFrom: filterValue.value.ratingFrom,
+		ratingTo: filterValue.value.ratingTo,
+		yearFrom: filterValue.value.yearFrom,
+		yearTo: filterValue.value.yearTo,
+	});
 };
 
 const clearFilter = (): void => {
@@ -139,25 +137,6 @@ watchEffect(() => {
 				:options="sortData.type"
 		/>
 
-<!--		<base-select-->
-<!--				v-model="filterValue.country"-->
-<!--				:options="sortData.countries"-->
-<!--		/>-->
-
-<!--		<base-select-->
-<!--				v-model="filterValue.genres"-->
-<!--				:options="sortData.genres"-->
-<!--		/>-->
-
-<!--		<base-select-->
-<!--				v-model="filterValue.order"-->
-<!--				:options="sortData.order"-->
-<!--		/>-->
-
-<!--		<base-select-->
-<!--				v-model="filterValue.type"-->
-<!--				:options="sortData.type"-->
-<!--		/>-->
 		<base-slider
 				v-model="ratingSlider"
 				:min-value="defaultFilter.ratingFrom"

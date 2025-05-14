@@ -35,7 +35,7 @@ const model = defineModel<ISort>();
 	</multiselect>
 </template>
 
-<style src="../node_modules/vue-multiselect/dist/vue-multiselect.min.css"></style>
+<style src="../../node_modules/vue-multiselect/dist/vue-multiselect.min.css"></style>
 <style lang="scss">
 :deep .multiselect {
 	background-color: transparent;
