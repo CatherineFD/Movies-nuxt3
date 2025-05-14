@@ -15,7 +15,7 @@ const showDetail = ref<boolean>(false);
 <template>
 	<div class="u-block-container task-item">
 		<div class="task-item__static" @click="showDetail = !showDetail">
-			<p class="task-item__title">{{ title }}</p>
+			<p class="task-item__title task-item__title_static">{{ title }}</p>
 
 			<IconArrow class="task-item__icon"/>
 		</div>
@@ -41,9 +41,14 @@ const showDetail = ref<boolean>(false);
 				</code>
 
 				<p class="task-item__title">Решение</p>
-				<code class="task-item__code">
-					{{ code }}
-				</code>
+<!--				<code class="task-item__code">-->
+<!--					{{ code }}-->
+<!--				</code>-->
+
+				<task-code
+						:code="code"
+						:hide="true"
+				/>
 
 			</div>
 		</Transition>
@@ -78,6 +83,10 @@ $b: '.task-item';
 		font-size: rem(24px);
 		line-height: rem(28px);
 		margin-bottom: rem(15px);
+
+		&_static {
+			margin-bottom: 0;
+		}
 	}
 
 	&__condition {

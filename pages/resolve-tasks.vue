@@ -3,7 +3,7 @@ import { topKFrequent, topKFrequentText } from '@/utils/tasks';
 
 const dataTask = reactive([
 	{
-		title: 'Задача 1.',
+		title: 'Задача 1. Поиск повторяющихся строк',
 		condition: 'Дан массив строк — слов. Нужно вернуть K самых часто встречающихся слов. Если частоты совпадают — сортировать слова по алфавиту.',
 		dataEntry: 'const words = [`яблоко`, `банан`, `яблоко`, `апельсин`, `банан`, `яблоко`]; const k = 2;',
 		dataOutput: '[`яблоко`, `банан`]',
@@ -36,7 +36,8 @@ const dataTask = reactive([
 $b: '.resolve-tasks';
 
 #{$b} {
-	 position: relative;
+	position: relative;
+	padding-bottom: rem(30px);
 
 	&__title {
 		font-size: rem(24px);
