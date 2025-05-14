@@ -21,8 +21,8 @@ export const useFilterStore = defineStore('filter', () => {
 
 	const filterCurrent = ref<ISelectedFilter>(DEFAULT_FILTER);
 	const sortData = ref<IFilter>({
-		countries: [{value: '', label: 'Все'}],
-		genres: [{value: '', label: 'Все'}],
+		countries: [{value: '', label: 'Все страны'}],
+		genres: [{value: '', label: 'Все жанры'}],
 		order: [
 			{value: 'RATING', label: 'По рейтингу'},
 			{value: 'NUM_VOTE', label: 'По количеству голосов'},

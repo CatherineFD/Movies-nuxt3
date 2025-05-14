@@ -108,7 +108,7 @@ $b: '.filter-panel';
 		padding: rem(15px);
 		margin-top: rem(20px);
 
-		> * :not(:last-child) {
+		> :not(:last-child) {
 			margin-bottom: rem(20px);
 		}
 	}

@@ -3,6 +3,7 @@ import type { IRequestFilter } from '@/types/sort';
 
 export const apiFilms = (api: typeof $fetch) => ({
 	getById: (id: string) => api<IFilm>(`/films/${id}`),
+	getByIdAward: (id: string) => api<IFilm>(`/films/${id}/awards`),
 	get: () => api<IFilms>('/films'),
 	getFilteredFilms: (
 		idCountry: string = '',
@@ -16,5 +17,8 @@ export const apiFilms = (api: typeof $fetch) => ({
 		keyWord: string = '',
 		page: number = 1) =>
 		api<IFilms>(`/films?countries=${idCountry}&genres=${idGenre}&order=${order}&type=${type}&ratingFrom=${ratingFrom}&ratingTo=${ratingTo}&yearFrom=${yearFrom}&yearTo=${yearTo}&keyword=${keyWord}&page=${page}`),
-	getFilters: () => api<IRequestFilter>('films/filters')
+	getFilters: () => api<IRequestFilter>('films/filters'),
+	//TODO сделать запрос на similars (похожие фильмы)
+	//TODO запрос на картинки images
+	//TODO  
 })
