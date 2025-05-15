@@ -1,8 +1,13 @@
 <template>
 	<div>
 		<filter-panel @update-films="getFilteredFilms"/>
-		<section-films :films="films"/>
-		<base-pagination v-model="page" :total-page="50"/>
+		<Transition name="fade">
+			<base-loading v-if="isLoading"/>
+			<div v-else>
+				<section-films :films="films"/>
+				<base-pagination v-if="page < totalPage" v-model="page" :total-page="totalPage * 10"/>
+			</div>
+		</Transition>
 	</div>
 </template>
 
@@ -13,17 +18,19 @@ import {useFilterStore} from "~/store/filter";
 import type {ISelectedFilter} from "~/types/sort";
 
 const { $api } = useNuxtApp();
-
 const store = useFilterStore();
+const { start, finish, isLoading } = useLoadingIndicator();
 
 const filter = computed(() => store.filterCurrent);
 
 const filmsApi = apiFilms($api);
 const films = ref<IFilm[]>([]);
 const page = ref<number>(1);
+const totalPage = ref<number>(1);
 
 const getFilteredFilms = (data: ISelectedFilter):void => {
 	setTimeout(() => {
+		start();
 		filmsApi.getFilteredFilms(
 				data.country.value,
 				data.genres.value,
@@ -37,14 +44,23 @@ const getFilteredFilms = (data: ISelectedFilter):void => {
 				page.value,
 		).then(r => {
 			films.value = r.items;
+			totalPage.value = r.totalPages;
 		})
+				.finally(() => {
+					finish();
+				})
 	}, 3000);
 };
 
 onMounted(() => {
-	filmsApi.get().then((r) => {
-		films.value = r.items;
-	});
+	start();
+	filmsApi.get()
+			.then((r) => {
+				films.value = r.items;
+			})
+			.finally(() => {
+				finish();
+			});
 });
 
 watch(filter, () => {

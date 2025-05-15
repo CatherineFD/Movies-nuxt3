@@ -1,10 +1,11 @@
 <template>
+	<NuxtLoadingIndicator class="app-loading-indicator"/>
 	<NuxtLayout>
 		<NuxtRouteAnnouncer />
 			<UApp>
 			<NuxtPage/>
 			</UApp>
-		</NuxtLayout>
+	</NuxtLayout>
 </template>
 <script setup lang="ts">
 </script>

@@ -57,4 +57,13 @@ body {
   border-radius: rem(12px);
 }
 
+.app-loading-indicator {
+  background: linear-gradient(
+                  135deg,
+                  $bg-accent 0%,
+                  $bg-accent-18 50%,
+                  $text-main 100%
+  ) !important;
+}
+
 

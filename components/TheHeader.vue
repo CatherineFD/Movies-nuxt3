@@ -4,8 +4,13 @@
 
 <template>
 	<header class="u-block-container the-header">
-
-		 <div class="the-header__logo font-base"><NuxtLink to="/">Лого</NuxtLink></div>
+		 <NuxtLink class="the-header__logo-link" to="/">
+			 <IconLogo class="the-header__logo"/>
+			 <span>
+				 Cinema<br>
+				 FILM
+			 </span>
+		 </NuxtLink>
 
 	</header>
 </template>
@@ -21,18 +26,19 @@
 	0 1px 5px $bg-accent-18;
 	border-radius: rem(15px);
 
-	&__logo {
+	&__logo-link {
 		font-size: rem(26px);
 		text-transform: uppercase;
 		cursor: pointer;
 		padding: rem(10px);
 		border-radius: rem(12px);
 		transition: all 0.3s ease-out;
+		display: flex;
+		align-items: center;
+	}
 
-		&:hover {
-			box-shadow: 0 1px 3px $bg-accent, 0 1px 2px $bg-accent-18;
-			transform: scale(1.05);
-		}
+	&__logo {
+		width: rem(100px);
 	}
 }
 </style>

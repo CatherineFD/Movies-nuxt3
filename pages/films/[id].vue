@@ -9,21 +9,17 @@ const { $api } = useNuxtApp()
 const filmsApi = apiFilms($api)
 const id = computed(() => route.params.id as string);
 
-// const { data } = await useAsyncData(
-// 		`film${id.value}`,
-// 		() => filmsApi.getById(id.value));
-
 const { data } = await useAsyncData('filmWithExtras', async () => {
-	const [film, related] = await Promise.all([
+	const [film, awards] = await Promise.all([
 		filmsApi.getById(id.value),
 		filmsApi.getByIdAward(id.value)
 	]);
 
-	return { film, related };
+	return { film, awards };
 });
 
 const film = computed(() => data.value?.film);
-const awards = computed(() => data.value?.related);
+const awards = computed(() => data.value?.awards);
 // const showFullDescription = ref<boolean>(false);
 
 definePageMeta({
