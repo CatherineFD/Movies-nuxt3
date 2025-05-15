@@ -10,7 +10,7 @@ const model = defineModel<number[]>();
 
 <template>
 	<div class="base-slider">
-		<label>
+		<label class="base-slider__label">
 			{{ label }}
 		</label>
 		<USlider
@@ -38,7 +38,6 @@ $b: '.base-slider';
 	&__thumb {
 		width: rem(15px);
 		height: rem(15px);
-		margin-bottom: rem(20px);
 		box-shadow: 0 1px 10px $bg-accent, 0 1px 5px rgba(229, 9, 20, 0.85);
 		outline: $bg-accent;
 		cursor: pointer;
@@ -46,6 +45,10 @@ $b: '.base-slider';
 
 	&__range {
 		background-color: $bg-accent;
+	}
+
+	&__label {
+		margin-bottom: rem(15px);
 	}
 }
 </style>

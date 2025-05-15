@@ -46,7 +46,7 @@ definePageMeta({
 			<div class="s-films__info">
 				<h1 class="s-films__title">{{ film?.nameRu }} ({{film?.year}})</h1>
 
-				<span class="s-films__age-limit">{{formatterAge(film?.ratingAgeLimits)}}+</span>
+				<span v-if="film?.ratingAgeLimits" class="s-films__age-limit">{{formatterAge(film?.ratingAgeLimits)}}+</span>
 
 				<h3 class="s-films__subtitle">О фильме</h3>
 				<div>

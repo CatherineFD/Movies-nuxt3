@@ -1,28 +1,15 @@
 <script setup lang="ts">
 import BaseSlider from "~/components/Base/BaseSlider.vue";
-import { useFilterStore } from '@/store/filter';
+import { useFilterStore, DEFAULT_FILTER } from '@/store/filter';
 
 const store = useFilterStore();
 
 const filterValue = computed(() => store.filterCurrent);
 const sortData = computed(() => store.sortData);
 
-const ratingSlider = ref<number[]>([filterValue.value.ratingFrom, filterValue.value.ratingTo]);
-const yearSlider = ref<number[]>([filterValue.value.yearFrom, filterValue.value.yearTo]);
-
 const clearFilter = (): void => {
 	store.clearFilter();
 };
-
-watch(ratingSlider, () => {
-	filterValue.value.ratingFrom = ratingSlider.value[0];
-	filterValue.value.ratingTo = ratingSlider.value[1];
-})
-
-watch(yearSlider, () => {
-	filterValue.value.yearFrom = yearSlider.value[0];
-	filterValue.value.yearTo = yearSlider.value[1];
-})
 </script>
 
 <template>
@@ -66,16 +53,16 @@ watch(yearSlider, () => {
 		/>
 
 		<base-slider
-				v-model="ratingSlider"
-				:min-value="filterValue.ratingFrom"
-				:max-value="filterValue.ratingTo"
+				v-model="filterValue.rating"
+				:min-value="DEFAULT_FILTER.rating[0]"
+				:max-value="DEFAULT_FILTER.rating[1]"
 				:label="'Рейтинг'"
 		/>
 
 		<base-slider
-				v-model="yearSlider"
-				:min-value="filterValue.yearFrom"
-				:max-value="filterValue.yearTo"
+				v-model="filterValue.years"
+				:min-value="DEFAULT_FILTER.years[0]"
+				:max-value="DEFAULT_FILTER.years[1]"
 				:label="'Год'"
 		/>
 	</div>

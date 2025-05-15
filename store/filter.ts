@@ -3,15 +3,13 @@ import type {IFilter, ISelectedFilter} from "@/types/sort";
 import { apiFilms } from '@/utils/api/films';
 import {formatterRequestToDataFilters} from "~/utils/formatter";
 
-const DEFAULT_FILTER = {
+export const DEFAULT_FILTER: ISelectedFilter = {
 	country: {value: '', label: 'все'},
 	genres: {value: '', label: 'Драма'},
 	order: {value: '', label: 'По рейтингу'},
 	type: {value: '', label: 'Фильм'},
-	ratingFrom: 0,
-	ratingTo: 10,
-	yearFrom: 1920,
-	yearTo: 2050,
+	rating: [0, 10],
+	years:[1920, 2050],
 	keyWord: '',
 };
 

@@ -20,10 +20,8 @@ export interface ISelectedFilter {
 	genres: ISort,
 	order: ISort,
 	type:  ISort,
-	ratingFrom: number,
-	ratingTo: number,
-	yearFrom: number,
-	yearTo: number,
+	rating: [number, number],
+	years: [number, number],
 	keyWord: string,
 }
 
