@@ -12,27 +12,35 @@ const model = defineModel<string>();
 
 <template>
 	<div class="base-input">
-		<label
-				v-if="label.length > 0"
-				class="base-input__label"
-		>{{ label }}</label>
-		<UInput
-				v-model="model"
-				:placeholder="placeholder"
-				:type="typeValue"
-				variant="outline"
+		<div
+				v-if="$slots.icon"
+				class="base-input__icon"
 		>
-			<template v-if="model?.length" #trailing>
-				<UButton
-						variant="link"
-						size="sm"
-						icon="i-lucide-circle-x"
-						aria-label="Clear input"
-						class="base-input__btn-clear"
-						@click="model = ''"
-				/>
-			</template>
-		</UInput>
+			<slot name="icon"/>
+		</div>
+		<div class="base-input__content">
+			<label
+					v-if="label.length > 0"
+					class="base-input__label"
+			>{{ label }}</label>
+			<UInput
+					v-model="model"
+					:placeholder="placeholder"
+					:type="typeValue"
+					variant="outline"
+			>
+				<template v-if="model?.length" #trailing>
+					<UButton
+							variant="link"
+							size="sm"
+							icon="i-lucide-circle-x"
+							aria-label="Clear input"
+							class="base-input__btn-clear"
+							@click="model = ''"
+					/>
+				</template>
+			</UInput>
+		</div>
 	</div>
 </template>
 
@@ -40,16 +48,24 @@ const model = defineModel<string>();
 $b: '.base-input';
 
 #{$b} {
+	position: relative;
+	display: flex;
+	align-items: center;
+
 	input {
 		font-size: rem(16px);
 		color: $bg-main;
 		padding: rem(10px) rem(20px);
 		border-radius: rem(7px);
-		margin-bottom: rem(20px) !important;
 	}
 
 	span {
 		transform: translateY(-10%);
+	}
+
+	&__content {
+		display: flex;
+		flex-direction: column;
 	}
 
 	&__btn-clear {
@@ -67,6 +83,10 @@ $b: '.base-input';
 	&__label {
 		font-size: rem(12px);
 		margin-bottom: rem(10px) !important;
+	}
+
+	&__icon {
+		width: rem(40px);
 	}
 }
 </style>

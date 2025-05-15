@@ -67,7 +67,7 @@ onMounted(() => {
 //TODO вынести в composable или подключить библиотеку
 let debounceTimeout: ReturnType<typeof setTimeout> | null = null;
 
-watch([filter, page], () => {
+watch(filter, () => {
 	page.value = 1;
 
 	if (debounceTimeout) {
@@ -79,6 +79,16 @@ watch([filter, page], () => {
 	}, 250);
 }, {
 	deep: true
+});
+
+watch(page, () => {
+	if (debounceTimeout) {
+		clearTimeout(debounceTimeout);
+	}
+
+	debounceTimeout = setTimeout(() => {
+		getFilteredFilms(filter.value);
+	}, 250);
 });
 </script>
 

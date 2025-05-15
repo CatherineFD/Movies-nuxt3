@@ -1,5 +1,6 @@
 <script setup lang="ts">
 //TODO сделать поиск отдельно поиск по ключевому слову в хедере search-by-keyword
+const search = ref<string>('');
 </script>
 
 <template>
@@ -12,19 +13,26 @@
 			 </span>
 		 </NuxtLink>
 
+		<base-input v-model="search" :placeholder="'Поиск ...'">
+			<template #icon>
+				<IconSearch/>
+			</template>
+		</base-input>
+
 	</header>
 </template>
 
 <style scoped lang="scss">
 .the-header {
 	width: 100%;
-	padding: rem(20px) 0;
+	padding: rem(20px) rem(40px);
 	z-index: 10;
 	display: flex;
 	position: relative;
 	box-shadow: 0 1px 10px $bg-accent,
 	0 1px 5px $bg-accent-18;
 	border-radius: rem(15px);
+	justify-content: space-between;
 
 	&__logo-link {
 		font-size: rem(26px);
