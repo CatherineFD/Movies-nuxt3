@@ -1,6 +1,6 @@
 <template>
 	<div>
-		<filter-panel/>
+		<filter-panel @update-films="getFilteredFilms"/>
 		<Transition name="fade">
 			<base-loading v-if="isLoading"/>
 			<div v-else>
@@ -13,92 +13,73 @@
 
 <script setup lang="ts">
 import { apiFilms } from "~/utils/api/films";
+import type {IFilm} from "~/types/films";
 import {useFilterStore} from "~/store/filter";
+import type {ISelectedFilter} from "~/types/sort";
 
 const { $api } = useNuxtApp();
 const store = useFilterStore();
-const { isLoading } = useLoadingIndicator();
+const { start, finish, isLoading } = useLoadingIndicator();
 
 const filter = computed(() => store.filterCurrent);
 
 const filmsApi = apiFilms($api);
+const films = ref<IFilm[]>([]);
 const page = ref<number>(1);
+const totalPage = ref<number>(1);
 
-const filterFlat = computed(() => ({
-	country: filter.value.country.value,
-	genres: filter.value.genres.value,
-	order: filter.value.order.value,
-	type: filter.value.type.value,
-	ratingFrom: filter.value.rating[0],
-	ratingTo: filter.value.rating[1],
-	yearFrom: filter.value.years[0],
-	yearTo: filter.value.years[1],
-	keyWord: filter.value.keyWord,
-}));
+const getFilteredFilms = (data: ISelectedFilter):void => {
+	setTimeout(() => {
+		start();
+		filmsApi.getFilteredFilms(
+				data.country.value,
+				data.genres.value,
+				data.order.value,
+				data.type.value,
+				data.rating[0],
+				data.rating[1],
+				data.years[0],
+				data.years[1],
+				data.keyWord,
+				page.value,
+		).then(r => {
+			films.value = r.items;
+			totalPage.value = r.totalPages;
+		})
+				.finally(() => {
+					finish();
+				})
+	}, 3000);
+};
 
-const { data } = useAsyncData('films',
-		() => filmsApi.getFilteredFilms(
-				filter.value.country.value,
-				filter.value.genres.value,
-				filter.value.order.value,
-				filter.value.type.value,
-				filter.value.rating[0],
-				filter.value.rating[1],
-				filter.value.years[0],
-				filter.value.years[1],
-				filter.value.keyWord,
-				page.value
-		), {watch: [filterFlat, page]})
+onMounted(() => {
+	start();
+	filmsApi.get()
+			.then((r) => {
+				films.value = r.items;
+				totalPage.value = r.totalPages;
+			})
+			.finally(() => {
+				finish();
+			});
+});
 
-const films = computed(() => data.value?.items ?? []);
+//TODO вынести в composable или подключить библиотеку
+let debounceTimeout: ReturnType<typeof setTimeout> | null = null;
 
-const totalPage = computed(() => data.value?.totalPages ?? 1);
+watch([filter, page], () => {
+	page.value = 1;
 
-// const getFilteredFilms = (data: ISelectedFilter):void => {
-// 	setTimeout(() => {
-// 		start();
-// 		filmsApi.getFilteredFilms(
-// 				data.country.value,
-// 				data.genres.value,
-// 				data.order.value,
-// 				data.type.value,
-// 				data.rating[0],
-// 				data.rating[1],
-// 				data.years[0],
-// 				data.years[1],
-// 				data.keyWord,
-// 				page.value,
-// 		).then(r => {
-// 			films.value = r.items;
-// 			totalPage.value = r.totalPages;
-// 		})
-// 				.finally(() => {
-// 					finish();
-// 				})
-// 	}, 3000);
-// };
+	if (debounceTimeout) {
+		clearTimeout(debounceTimeout);
+	}
 
-// onMounted(() => {
-// 	start();
-// 	filmsApi.get()
-// 			.then((r) => {
-// 				films.value = r.items;
-// 			})
-// 			.finally(() => {
-// 				finish();
-// 			});
-// });
-
-// watch(filter, () => {
-// 	page.value = 1;
-// 	getFilteredFilms(filter.value);
-// }, {
-// 	deep: true
-// });
-
-// watch(page, () => {
-// 	getFilteredFilms(filter.value)
-// });
+	debounceTimeout = setTimeout(() => {
+		getFilteredFilms(filter.value);
+	}, 250);
+}, {
+	deep: true
+});
 </script>
 
 <style scoped lang="scss"></style>

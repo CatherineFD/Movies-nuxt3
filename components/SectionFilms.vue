@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type {IFilm} from "~/types/films";
 const props = defineProps<{
- films: IFilm[]
+	films: IFilm[]
 }>();
 </script>
 
