@@ -20,14 +20,8 @@ import debounce from 'debounce';
 const { $api } = useNuxtApp();
 const store = useFilterStore();
 const { start, finish, isLoading } = useLoadingIndicator();
-const route = useRoute();
 
 const filter = computed(() => store.filterCurrent);
-const search = ref<string>(
-		Array.isArray(route.query.search)
-		? route.query.search[0] || ''
-		: route.query.search || ''
-);
 
 const filmsApi = apiFilms($api);
 const films = ref<IFilm[]>([]);
@@ -62,7 +56,7 @@ const debouncedGetFilteredFilms = debounce(() => {
 }, 1000);
 
 onMounted(() => {
-	filter.value.keyWord = search.value;
+	start();
 	getFilteredFilms();
 });
 

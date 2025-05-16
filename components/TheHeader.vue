@@ -3,14 +3,16 @@ import { useFilterStore} from '@/store/filter';
 import debounce from "debounce";
 
 const router = useRouter();
-// const store = useFilterStore();
-// const keyWord = computed(() => store.filterCurrent.keyWord)
+const route = useRoute();
+const store = useFilterStore();
+const keyWord = computed(() => store.filterCurrent.keyWord)
 
-//TODO доделать поиск
-const search = ref<string>('');
+const search = ref<string>(keyWord.value);
+const isMainPage = computed(() => route.path === '/');
 
 const debouncedGetFilteredFilms = debounce(() => {
-	router.push({path: '/', query: { search: search.value, }});
+	store.filterCurrent.keyWord = search.value;
+  router.push({path: '/'});
 }, 1000);
 
 watch(search, () => {
@@ -28,7 +30,7 @@ watch(search, () => {
 			 </span>
 		 </NuxtLink>
 
-		<base-input v-model="search" :placeholder="'Поиск ...'">
+		<base-input v-if="!isMainPage" v-model="search" :placeholder="'Поиск ...'">
 			<template #icon>
 				<IconSearch/>
 			</template>

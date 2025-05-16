@@ -91,7 +91,6 @@ $b: '.filter-panel';
 		0 1px 5px $bg-accent-18;
 		border-radius: rem(15px);
 		font-size: rem(26px);
-		height: 100%;
 		padding: rem(15px);
 		margin-top: rem(20px);
 

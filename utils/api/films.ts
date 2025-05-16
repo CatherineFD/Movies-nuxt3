@@ -21,5 +21,4 @@ export const apiFilms = (api: typeof $fetch) => ({
 	getFilters: () => api<IRequestFilter>('films/filters'),
 	//TODO сделать запрос на similars (похожие фильмы)
 	//TODO запрос на картинки images
-	//TODO  
 })

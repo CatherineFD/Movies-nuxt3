@@ -16,6 +16,7 @@ export const DEFAULT_FILTER: ISelectedFilter = {
 export const useFilterStore = defineStore('filter', () => {
 	const { $api } = useNuxtApp();
 	const filmsApi = apiFilms($api);
+	const router = useRouter();
 
 	const filterCurrent = ref<ISelectedFilter>(DEFAULT_FILTER);
 	const sortData = ref<IFilter>({
