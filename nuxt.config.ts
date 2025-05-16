@@ -54,5 +54,16 @@ export default defineNuxtConfig({
         },
       },
     },
-  }
+  },
+  image: {
+    screens: {
+      xs: 320,
+      sm: 564,
+      md: 768,
+      lg: 992,
+      xl: 1200,
+      xxl: 1920,
+    },
+    densities: [1, 2],
+  },
 })

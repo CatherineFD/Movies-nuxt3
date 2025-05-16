@@ -20,8 +20,14 @@ import type {ISelectedFilter} from "~/types/sort";
 const { $api } = useNuxtApp();
 const store = useFilterStore();
 const { start, finish, isLoading } = useLoadingIndicator();
+const route = useRoute();
 
 const filter = computed(() => store.filterCurrent);
+const search = ref<string>(
+		Array.isArray(route.query.search)
+		? route.query.search[0] || ''
+		: route.query.search || ''
+);
 
 const filmsApi = apiFilms($api);
 const films = ref<IFilm[]>([]);
@@ -42,10 +48,11 @@ const getFilteredFilms = (data: ISelectedFilter):void => {
 				data.years[1],
 				data.keyWord,
 				page.value,
-		).then(r => {
-			films.value = r.items;
-			totalPage.value = r.totalPages;
-		})
+		)
+				.then(r => {
+					films.value = r.items;
+					totalPage.value = r.totalPages;
+				})
 				.finally(() => {
 					finish();
 				})
@@ -53,15 +60,8 @@ const getFilteredFilms = (data: ISelectedFilter):void => {
 };
 
 onMounted(() => {
-	start();
-	filmsApi.get()
-			.then((r) => {
-				films.value = r.items;
-				totalPage.value = r.totalPages;
-			})
-			.finally(() => {
-				finish();
-			});
+	filter.value.keyWord = search.value;
+	getFilteredFilms(filter.value);
 });
 
 //TODO вынести в composable или подключить библиотеку

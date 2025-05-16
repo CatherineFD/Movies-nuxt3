@@ -4,6 +4,7 @@ import type { IRequestFilter } from '@/types/sort';
 export const apiFilms = (api: typeof $fetch) => ({
 	getById: (id: string) => api<IFilm>(`/films/${id}`),
 	getByIdAward: (id: string) => api<IFilm>(`/films/${id}/awards`),
+	getByIdImages: (id: string) => api<IFilm>(`'/films/${id}/images?type=STILL&page=1'`),
 	get: () => api<IFilms>('/films'),
 	getFilteredFilms: (
 		idCountry: string = '',

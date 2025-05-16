@@ -4,7 +4,10 @@
 		:to="redirectTo"
 	>
 		<div class="film-card">
-			<img class="film-card__img" :src="infoFilm.posterUrl" alt="">
+			<NuxtPicture
+					:src="infoFilm.posterUrl"
+					:img-attrs="{ class: 'film-card__img', placeholder: 'film' }"
+			/>
 
 			<div class="film-card__text">
 				<p class="film-card__name">{{infoFilm.nameRu}}</p>
@@ -26,12 +29,10 @@ import type { IFilm } from '@/types/films';
 
 const props = defineProps<{ infoFilm: IFilm }>();
 
-const redirectTo = computed(() => {
-	return `/films/${props.infoFilm.kinopoiskId}`;
-});
+const redirectTo = computed(() => `/films/${props.infoFilm.kinopoiskId}`);
 </script>
 
-<style scoped lang="scss">
+<style lang="scss">
 $b: '.film-card';
 
 #{$b} {
@@ -54,7 +55,6 @@ $b: '.film-card';
 
 	&__img {
 		width: 100%;
-		aspect-ratio: 1 / 1;
 		object-fit: cover;
 		object-position: top;
 		border-radius: rem(15px);

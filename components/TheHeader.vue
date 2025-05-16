@@ -1,6 +1,27 @@
 <script setup lang="ts">
-//TODO сделать поиск отдельно поиск по ключевому слову в хедере search-by-keyword
-const search = ref<string>('');
+import { useFilterStore} from '@/store/filter';
+
+const router = useRouter();
+const store = useFilterStore();
+const keyWord = computed(() => store.filterCurrent.keyWord)
+
+//TODO доделать поиск
+const search = ref<string>(keyWord.value);
+
+//TODO вынести в composable или подключить библиотеку
+let debounceTimeout: ReturnType<typeof setTimeout> | null = null;
+
+watch(search, () => {
+	if (debounceTimeout) {
+		clearTimeout(debounceTimeout);
+	}
+
+	debounceTimeout = setTimeout(() => {
+		router.push({path: '/', query: { search: search.value, }});
+	}, 250);
+}, {
+	deep: true
+});
 </script>
 
 <template>

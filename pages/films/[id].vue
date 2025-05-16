@@ -31,12 +31,11 @@ definePageMeta({
 <template>
 	<section class="u-block-container s-films">
 		<div class="s-films__content">
-			<div class="s-films__img">
-				<img
-					:src="film?.posterUrl"
-					alt="photo"
-					class="u-img"
-				>
+			<div class="s-films__img-container">
+				<NuxtPicture
+						:src="film?.posterUrl"
+						:img-attrs="{ class: 'u-img s-films__img', placeholder: 'preview' }"
+				/>
 			</div>
 
 			<div class="s-films__info">
@@ -90,11 +89,12 @@ definePageMeta({
 	</section>
 </template>
 
-<style scoped lang="scss">
+<style lang="scss">
 $b: '.s-films';
 
 #{$b} {
 	position: relative;
+	padding-bottom: rem(100px);
 
 	&__content {
 		display: flex;
@@ -105,13 +105,13 @@ $b: '.s-films';
 	}
 
 	&__img {
-		max-width: rem(500px);
-		border-radius: rem(15px);
-		margin-right: rem(40px);
+		border-radius: rem(22px);
+	}
 
-		img {
-			border-radius: rem(15px);
-		}
+	&__img-container {
+		max-width: rem(500px);
+		width: 100%;
+		margin-right: rem(40px);
 	}
 
 	&__info {
