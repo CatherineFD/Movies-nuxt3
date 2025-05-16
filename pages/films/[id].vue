@@ -84,16 +84,15 @@ definePageMeta({
 			</div>
 		</div>
 
-		<div >
+		<div class="s-films__description">
 			<h2 class="s-films__title">Описание</h2>
 			<p class="s-films__description">{{ film?.description }}</p>
 		</div>
 
 		<div>
-		
-			<div v-for="image in images" :key="image.imageUrl">
-				<img :src="image.previewUrl" alt="">
-			</div>
+			<swiper-image
+					:images-film="images ?? []"
+			/>
 		</div>
 	</section>
 </template>
@@ -161,6 +160,7 @@ $b: '.s-films';
 		font-weight: 400;
 		line-height: 1.2;
 		margin-top: rem(20px);
+		margin-bottom: rem(40px);
 	}
 }
 
