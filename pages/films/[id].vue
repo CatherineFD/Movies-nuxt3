@@ -91,6 +91,7 @@ definePageMeta({
 
 		<div>
 			<swiper-image
+					:title="'Кадры со съемок'"
 					:images-film="images ?? []"
 			/>
 		</div>

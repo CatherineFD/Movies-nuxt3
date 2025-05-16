@@ -1,8 +1,9 @@
 <template>
-	<div>
-		<div ref="swiperEl" class="swiper">
+	<div class="swiper-image">
+		<div class="swiper-image__title">{{title}}</div>
 
-			<div class="swiper-wrapper swiper-image">
+		<div ref="swiperEl" class="swiper">
+			<div class="swiper-wrapper ">
 
 				<div
 						v-for="image in imagesFilm"
@@ -27,14 +28,15 @@
 
 <script setup lang="ts">
 import Swiper from 'swiper';
-import { Navigation, Pagination } from 'swiper/modules';
+import {Navigation, Pagination, Scrollbar} from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
 import type {IImage} from "~/types/films";
 
 const props = defineProps<{
-	imagesFilm: IImage[]
+	imagesFilm: IImage[],
+	title: string,
 }>();
 
 const swiperEl = ref<HTMLElement>();
@@ -44,7 +46,6 @@ onMounted(() => {
 	if (swiperEl.value) {
 		swiper = new Swiper(swiperEl.value, {
 			modules: [Navigation, Pagination],
-			loop: true,
 			pagination: {
 				el: '.swiper-pagination',
 			},
@@ -52,10 +53,6 @@ onMounted(() => {
 			navigation: {
 				nextEl: '.swiper-button-next',
 				prevEl: '.swiper-button-prev',
-			},
-
-			scrollbar: {
-				el: '.swiper-scrollbar',
 			},
 		});
 	}
@@ -70,12 +67,21 @@ $b: '.swiper-image';
 	--swiper-navigation-color: $bg-accent;
 	overflow-y: visible;
 
+	&__title {
+		font-size: rem(50px);
+		line-height: rem(60px);
+		padding-bottom: rem(10px);
+		margin-bottom: rem(30px);
+		border-bottom: 2px solid $bg-accent;
+	}
+
 	&__slider {
 		position: relative;
 		display: flex;
 		justify-content: center;
 		align-items: center;
 		aspect-ratio: 798 / 533;
+		overflow: hidden;
 	}
 
 	&__pagination {
@@ -85,6 +91,7 @@ $b: '.swiper-image';
 
 	picture {
 		width: 100%;
+		aspect-ratio: 798 / 533;
 	}
 }
 
@@ -103,5 +110,16 @@ $b: '.swiper-image';
 .swiper-button-next,
 .swiper-button-prev {
 	color: $bg-accent;
+	top: rem(-70px);
+
+	&::after {
+		height: rem(30px);
+		font-size: rem(40px);
+	}
+}
+
+.swiper-button-prev {
+	right: rem(50px);
+	left: auto;
 }
 </style>
