@@ -46,10 +46,11 @@ onMounted(() => {
 	if (swiperEl.value) {
 		swiper = new Swiper(swiperEl.value, {
 			modules: [Navigation, Pagination],
+			spaceBetween: 10,
 			pagination: {
 				el: '.swiper-pagination',
+				clickable: true,
 			},
-
 			navigation: {
 				nextEl: '.swiper-button-next',
 				prevEl: '.swiper-button-prev',
