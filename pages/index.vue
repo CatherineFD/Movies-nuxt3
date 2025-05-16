@@ -15,7 +15,6 @@
 import { apiFilms } from "~/utils/api/films";
 import type {IFilm} from "~/types/films";
 import {useFilterStore} from "~/store/filter";
-import type {ISelectedFilter} from "~/types/sort";
 import debounce from 'debounce';
 
 const { $api } = useNuxtApp();
@@ -36,9 +35,9 @@ const page = ref<number>(1);
 const totalPage = ref<number>(1);
 
 const getFilteredFilms = ():void => {
-	setTimeout(() => {
-		start();
-		filmsApi.getFilteredFilms(
+	console.log('f')
+	start();
+	filmsApi.getFilteredFilms(
 				filter.value.country.value,
 				filter.value.genres.value,
 				filter.value.order.value,
@@ -49,16 +48,19 @@ const getFilteredFilms = ():void => {
 				filter.value.years[1],
 				filter.value.keyWord,
 				page.value,
-		)
-				.then(r => {
-					films.value = r.items;
-					totalPage.value = r.totalPages;
-				})
-				.finally(() => {
-					finish();
-				})
-	}, 3000);
+	)
+		.then(r => {
+			films.value = r.items;
+			totalPage.value = r.totalPages;
+		})
+		.finally(() => {
+			finish();
+		})
 };
+
+const debouncedGetFilteredFilms = debounce(() => {
+	getFilteredFilms();
+}, 1000);
 
 onMounted(() => {
 	filter.value.keyWord = search.value;
@@ -67,11 +69,12 @@ onMounted(() => {
 
 watch(filter, () => {
 	page.value = 1;
-	debounce(getFilteredFilms, 100);
-});
+	debouncedGetFilteredFilms();
+}, {deep: true});
 
 watch(page, () => {
-	debounce(getFilteredFilms, 100);
+	console.log('change page')
+	debouncedGetFilteredFilms();
 });
 </script>
 
