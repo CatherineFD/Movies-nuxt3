@@ -10,16 +10,18 @@ const filmsApi = apiFilms($api)
 const id = computed(() => route.params.id as string);
 
 const { data } = await useAsyncData('filmWithExtras', async () => {
-	const [film, awards] = await Promise.all([
+	const [film, awards, images] = await Promise.all([
 		filmsApi.getById(id.value),
-		filmsApi.getByIdAward(id.value)
+		filmsApi.getByIdAward(id.value),
+		filmsApi.getByIdImages(id.value)
 	]);
 
-	return { film, awards };
+	return { film, awards, images };
 });
 
 const film = computed(() => data.value?.film);
 const awards = computed(() => data.value?.awards);
+const images = computed(() => data.value?.images.items);
 // const showFullDescription = ref<boolean>(false);
 
 definePageMeta({
@@ -85,6 +87,13 @@ definePageMeta({
 		<div >
 			<h2 class="s-films__title">Описание</h2>
 			<p class="s-films__description">{{ film?.description }}</p>
+		</div>
+
+		<div>
+		
+			<div v-for="image in images" :key="image.imageUrl">
+				<img :src="image.previewUrl" alt="">
+			</div>
 		</div>
 	</section>
 </template>

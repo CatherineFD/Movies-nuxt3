@@ -52,6 +52,17 @@ export interface IFilm {
 	"completed": boolean,
 }
 
+export interface IFilmImages {
+	total: number,
+	totalPages: number,
+	items:  IImage[]
+}
+
+export interface IImage {
+	imageUrl: string,
+	previewUrl: string,
+}
+
 export interface ICountry {
 	country: string
 }
