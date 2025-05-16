@@ -4,19 +4,14 @@ import type {ISort} from "~/types/sort";
 const props = defineProps<{
 	options: ISort[]
 }>();
-const model = defineModel<ISort>();
-const value = ref(props.options[0].value);
+const model = defineModel<string>();
 
-
-watch(value, () => {
-	model.value = props.options.find((item: ISort) => item.value === value.value);
-});
 </script>
 
 <template>
 	<div class="ui-select">
 		<USelect
-				v-model="value"
+				v-model="model"
 				:items="options"
 				:content="{
 					align: 'start',

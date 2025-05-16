@@ -4,10 +4,10 @@ import { apiFilms } from '@/utils/api/films';
 import {formatterRequestToDataFilters} from "~/utils/formatter";
 
 export const DEFAULT_FILTER: ISelectedFilter = {
-	country: {value: '', label: 'все'},
-	genres: {value: '', label: 'Драма'},
-	order: {value: '', label: 'По рейтингу'},
-	type: {value: '', label: 'Фильм'},
+	country: 'all',
+	genres: 'all',
+	order: 'RATING',
+	type: 'FILM',
 	rating: [0, 10],
 	years:[1920, 2050],
 	keyWord: '',
@@ -19,8 +19,8 @@ export const useFilterStore = defineStore('filter', () => {
 
 	const filterCurrent = ref<ISelectedFilter>(DEFAULT_FILTER);
 	const sortData = ref<IFilter>({
-		countries: [{value: '', label: 'Все страны'}],
-		genres: [{value: '', label: 'Все жанры'}],
+		countries: [],
+		genres: [],
 		order: [
 			{value: 'RATING', label: 'По рейтингу'},
 			{value: 'NUM_VOTE', label: 'По количеству голосов'},
@@ -43,7 +43,7 @@ export const useFilterStore = defineStore('filter', () => {
 	const { data } = useAsyncData('filters', () => filmsApi.getFilters())
 
 	const clearFilter = () => {
-		filterCurrent.value = DEFAULT_FILTER;
+		filterCurrent.value = { ...DEFAULT_FILTER};
 	}
 
 	watchEffect(() => {

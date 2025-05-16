@@ -1,26 +1,20 @@
 <script setup lang="ts">
 import { useFilterStore} from '@/store/filter';
+import debounce from "debounce";
 
 const router = useRouter();
-const store = useFilterStore();
-const keyWord = computed(() => store.filterCurrent.keyWord)
+// const store = useFilterStore();
+// const keyWord = computed(() => store.filterCurrent.keyWord)
 
 //TODO доделать поиск
-const search = ref<string>(keyWord.value);
+const search = ref<string>('');
 
-//TODO вынести в composable или подключить библиотеку
-let debounceTimeout: ReturnType<typeof setTimeout> | null = null;
+const debouncedGetFilteredFilms = debounce(() => {
+	router.push({path: '/', query: { search: search.value, }});
+}, 1000);
 
 watch(search, () => {
-	if (debounceTimeout) {
-		clearTimeout(debounceTimeout);
-	}
-
-	debounceTimeout = setTimeout(() => {
-		router.push({path: '/', query: { search: search.value, }});
-	}, 250);
-}, {
-	deep: true
+	debouncedGetFilteredFilms();
 });
 </script>
 

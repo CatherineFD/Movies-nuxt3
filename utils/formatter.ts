@@ -17,7 +17,7 @@ export function formatterRequestToDataFilters(requestCountries: IRequestFilter |
 	if (!requestCountries) return {counties: [], genres: []};
 
 	const countries: ISort[] = [
-		{ value: ' ', label: 'Все страны' },
+		{ value: 'all', label: 'Все страны' },
 		...requestCountries.countries.map((item: IRequestFilterCountry) => ({
 			value: String(item.id),
 			label: item.country
@@ -25,7 +25,7 @@ export function formatterRequestToDataFilters(requestCountries: IRequestFilter |
 	];
 
 	const genres: ISort[] = [
-		{ value: ' ', label: 'Все жанры' },
+		{ value: 'all', label: 'Все жанры' },
 		...requestCountries.genres.map((item: IRequestFilterGenre) => ({
 			value: String(item.id),
 			label: item.genre

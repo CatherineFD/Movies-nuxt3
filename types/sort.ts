@@ -16,10 +16,10 @@ export interface IFilter {
 }
 
 export interface ISelectedFilter {
-	country: ISort,
-	genres: ISort,
-	order: ISort,
-	type:  ISort,
+	country: string,
+	genres: string,
+	order: string,
+	type:  string,
 	rating: [number, number],
 	years: [number, number],
 	keyWord: string,

@@ -35,13 +35,12 @@ const page = ref<number>(1);
 const totalPage = ref<number>(1);
 
 const getFilteredFilms = ():void => {
-	console.log('f')
 	start();
 	filmsApi.getFilteredFilms(
-				filter.value.country.value,
-				filter.value.genres.value,
-				filter.value.order.value,
-				filter.value.type.value,
+				filter.value.country === 'all' ? '' : filter.value.country,
+				filter.value.genres === 'all' ? '' : filter.value.genres,
+				filter.value.order,
+				filter.value.type,
 				filter.value.rating[0],
 				filter.value.rating[1],
 				filter.value.years[0],
@@ -73,7 +72,6 @@ watch(filter, () => {
 }, {deep: true});
 
 watch(page, () => {
-	console.log('change page')
 	debouncedGetFilteredFilms();
 });
 </script>
