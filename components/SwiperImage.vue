@@ -66,7 +66,7 @@ $b: '.swiper-image';
 #{$b} {
 	--swiper-pagination-bullet-inactive-color: $text-main-18;
 	--swiper-navigation-color: $bg-accent;
-	overflow-y: visible;
+	overflow: hidden;
 
 	&__title {
 		font-size: rem(50px);
@@ -87,7 +87,7 @@ $b: '.swiper-image';
 
 	&__pagination {
 		margin-top: rem(20px);
-		bottom: rem(-60px) !important;
+		bottom: rem(0px);
 	}
 
 	picture {
@@ -98,6 +98,7 @@ $b: '.swiper-image';
 
 .swiper {
 	overflow: visible;
+	padding-bottom: rem(70px);
 }
 
 .swiper-pagination-bullet {
