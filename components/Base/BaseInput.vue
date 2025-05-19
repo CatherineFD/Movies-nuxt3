@@ -11,14 +11,14 @@ const model = defineModel<string>();
 </script>
 
 <template>
-	<div class="base-input">
+	<div class="base-input relative flex items-center">
 		<div
 				v-if="$slots.icon"
 				class="base-input__icon"
 		>
 			<slot name="icon"/>
 		</div>
-		<div class="base-input__content">
+		<div class="base-input__content ">
 			<label
 					v-if="label.length > 0"
 					class="base-input__label"
@@ -48,10 +48,6 @@ const model = defineModel<string>();
 $b: '.base-input';
 
 #{$b} {
-	position: relative;
-	display: flex;
-	align-items: center;
-
 	input {
 		font-size: rem(16px);
 		color: $bg-main;

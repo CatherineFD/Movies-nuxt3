@@ -23,11 +23,6 @@ const film = computed(() => data.value?.film);
 const awards = computed(() => data.value?.awards);
 const images = computed(() => data.value?.images.items);
 // const showFullDescription = ref<boolean>(false);
-
-definePageMeta({
-	layout: 'detailed',
-})
-
 </script>
 
 <template>

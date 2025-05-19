@@ -1,5 +1,5 @@
 <template>
-	<div class="base-loading">
+	<div class="base-loading flex justify-center w-full">
 		<span class="loader"/>
 	</div>
 </template>
@@ -13,9 +13,6 @@ $b: '.base-loading';
 
 #{$b} {
 	padding-top: rem(100px);
-	display: flex;
-	justify-content: center;
-	width: 100%;
 
 	.loader {
 		width: 48px;

@@ -34,8 +34,8 @@ $b: '.ui-select';
 	margin-bottom: rem(20px) !important;
 
 	&__btn {
-		 width: 100%;
-		 font-size: rem(16px);
+		width: 100%;
+		font-size: rem(16px);
 		background-color: $white-true;
 		color: $bg-main;
 		padding: rem(10px) rem(20px);

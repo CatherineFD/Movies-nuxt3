@@ -3,7 +3,7 @@
 		v-if="infoFilm.nameRu"
 		:to="redirectTo"
 	>
-		<div class="film-card">
+		<div class="film-card w-full rounded-sm flex flex-col justify-between cursor-pointer h-full">
 			<NuxtPicture
 					:src="infoFilm.posterUrl"
 					:img-attrs="{ class: 'film-card__img', placeholder: 'film' }"
@@ -12,7 +12,7 @@
 			<div class="film-card__text">
 				<p class="film-card__name">{{infoFilm.nameRu}}</p>
 
-				<div class="film-card__genres">
+				<div class="film-card__genres flex items-center flex-wrap">
 					<p
 						v-for="genre in infoFilm.genres"
 						:key="genre.genre"
@@ -36,17 +36,10 @@ const redirectTo = computed(() => `/films/${props.infoFilm.kinopoiskId}`);
 $b: '.film-card';
 
 #{$b} {
-	max-width: 100%;
-	padding: 15px;
-	border-radius: rem(22px);
+	padding: rem(15px);
 	border: 1px $bg-accent solid;
 	color: $white-true;
-	display: flex;
-	flex-direction: column;
-	justify-content: space-between;
-	cursor: pointer;
 	transition: all 0.3s ease-out;
-	height: 100%;
 
 	&:hover {
 		transform: scale(1.02);
@@ -71,9 +64,6 @@ $b: '.film-card';
 	&__genres {
 		font-size: rem(16px);
 		line-height: 100%;
-		display: flex;
-		align-items: center;
-		flex-wrap: wrap;
 	}
 
 	&__genre {

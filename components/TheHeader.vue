@@ -21,10 +21,16 @@ watch(search, () => {
 </script>
 
 <template>
-	<header class="u-block-container the-header">
-		 <NuxtLink class="the-header__logo-link" to="/">
-			 <IconLogo class="the-header__logo"/>
-			 <span>
+	<header
+			class=" u-block-container the-header
+				w-full z-10 flex relative rounded-sm justify-between"
+	>
+		 <NuxtLink
+				 class="the-header__logo-link text-lg uppercase cursor-pointer rounded-sm flex items-center"
+				 to="/"
+		 >
+			 <IconLogo class="the-header__logo w-[100px]"/>
+			 <span class="text-bg-accent bg-$bg-accent-18">
 				 Cinema<br>
 				 FILM
 			 </span>
@@ -41,29 +47,14 @@ watch(search, () => {
 
 <style scoped lang="scss">
 .the-header {
-	width: 100%;
 	padding: rem(20px) rem(40px);
-	z-index: 10;
-	display: flex;
-	position: relative;
 	box-shadow: 0 1px 10px $bg-accent,
 	0 1px 5px $bg-accent-18;
-	border-radius: rem(15px);
-	justify-content: space-between;
 
 	&__logo-link {
 		font-size: rem(26px);
-		text-transform: uppercase;
-		cursor: pointer;
 		padding: rem(10px);
-		border-radius: rem(12px);
 		transition: all 0.3s ease-out;
-		display: flex;
-		align-items: center;
-	}
-
-	&__logo {
-		width: rem(100px);
 	}
 }
 </style>
