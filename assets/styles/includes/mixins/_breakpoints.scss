@@ -1,4 +1,4 @@
-@import "../setting";
+@use 'assets/styles/includes/setting' as *;
 
 @mixin desktop {
   @media screen and (min-width: $desktop-medium) {

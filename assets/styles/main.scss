@@ -1,11 +1,9 @@
-@import "./base/includes";
 
 html {
   font-size: 16px;
   font-family: "Geologica", Helvetica, Arial, sans-serif !important;
   text-align: left;
-  background: $bg-main;
-  color: $text-main;
+  @apply bg-dark text-light;
   background-size: cover;
   min-height: 100vh;
   height: 100%;
@@ -52,17 +50,14 @@ html {
 body {
   //font-family: "Geologica", Helvetica, Arial, sans-serif !important;
   //@apply font-base;
-  color: $text-main;
-  background: $bg-main;
-  border-radius: rem(12px);
 }
 
 .app-loading-indicator {
   background: linear-gradient(
                   135deg,
-                  $bg-accent 0%,
-                  $bg-accent-18 50%,
-                  $text-main 100%
+                  #E50914FF 0%,
+                  #E509142D 50%,
+                  #F5F5F5FF 100%
   ) !important;
 }
 

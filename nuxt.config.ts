@@ -26,7 +26,6 @@ export default defineNuxtConfig({
     }
   },
   css: [
-    '@/assets/styles/main.scss',
     '@/assets/css/main.css',
   ],
   app: {
@@ -50,7 +49,7 @@ export default defineNuxtConfig({
     css: {
       preprocessorOptions: {
         scss: {
-          additionalData: `@import '@/assets/styles/base/_includes.scss';`,
+          additionalData: `@import '@/assets/styles/index.scss';`,
         },
       },
     },

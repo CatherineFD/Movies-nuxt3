@@ -32,23 +32,23 @@ $b: '.base-slider';
 
 #{$b} {
 	&__track {
-		background-color: $text-main;
+		background-color: #F5F5F5FF;
 	}
 
 	&__thumb {
-		width: rem(15px);
-		height: rem(15px);
-		box-shadow: 0 1px 10px $bg-accent, 0 1px 5px rgba(229, 9, 20, 0.85);
-		outline: $bg-accent;
+		width: rem(15px, 16px);
+		height: rem(15px, 16px);
+		box-shadow: 0 1px 10px #E50914, 0 1px 5px rgba(229, 9, 20, 0.85);
+		outline: #E50914;
 		cursor: pointer;
 	}
 
 	&__range {
-		background-color: $bg-accent;
+		@apply bg-accent;
 	}
 
 	&__label {
-		margin-bottom: rem(15px);
+		margin-bottom: rem(15px, 16px);
 	}
 }
 </style>

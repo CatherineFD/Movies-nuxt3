@@ -1,5 +1,5 @@
 @use 'sass:math';
-@import '../setting';
+@use 'assets/styles/includes/setting' as *;
 
 @function divide($x, $y) {
   @return math.div($x, $y);

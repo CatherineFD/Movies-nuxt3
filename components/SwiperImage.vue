@@ -64,8 +64,6 @@ onMounted(() => {
 $b: '.swiper-image';
 
 #{$b} {
-	--swiper-pagination-bullet-inactive-color: $text-main-18;
-	--swiper-navigation-color: $bg-accent;
 	overflow: hidden;
 
 	&__title {
@@ -73,7 +71,7 @@ $b: '.swiper-image';
 		line-height: rem(60px);
 		padding-bottom: rem(10px);
 		margin-bottom: rem(30px);
-		border-bottom: 2px solid $bg-accent;
+		border-bottom: 2px solid #E50914FF;
 	}
 
 	&__slider {
@@ -106,12 +104,12 @@ $b: '.swiper-image';
 }
 
 .swiper-pagination-bullet-active {
-	background: $bg-accent;
+	@apply bg-accent;
 }
 
 .swiper-button-next,
 .swiper-button-prev {
-	color: $bg-accent;
+	@apply text-accent;
 	top: rem(-70px);
 
 	&::after {

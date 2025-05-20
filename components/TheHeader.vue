@@ -30,7 +30,7 @@ watch(search, () => {
 				 to="/"
 		 >
 			 <IconLogo class="the-header__logo w-[100px]"/>
-			 <span class="text-bg-accent bg-$bg-accent-18">
+			 <span class="text-bg-accent bg-accent-18">
 				 Cinema<br>
 				 FILM
 			 </span>
@@ -48,8 +48,7 @@ watch(search, () => {
 <style scoped lang="scss">
 .the-header {
 	padding: rem(20px) rem(40px);
-	box-shadow: 0 1px 10px $bg-accent,
-	0 1px 5px $bg-accent-18;
+	box-shadow: 0 1px 3px #E50914FF, 0 1px 2px #E509142D;
 
 	&__logo-link {
 		font-size: rem(26px);

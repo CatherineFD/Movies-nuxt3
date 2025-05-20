@@ -131,7 +131,7 @@ $b: '.s-films';
 		justify-content: flex-start;
 		align-items: flex-start;
 		padding-bottom: rem(40px);
-		border-bottom: 2px solid $bg-accent;
+		border-bottom: 2px solid #E50914;
 	}
 
 	&__img {

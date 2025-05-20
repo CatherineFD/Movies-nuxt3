@@ -21,11 +21,11 @@ $b: '.base-button';
 #{$b} {
 	padding: rem(20px);
 	font-size: rem(16px);
-	border: 1px solid $bg-accent;
+	border: 1px solid #E50914FF;
 	transition: all 0.3s ease-out;
 
 	&:hover {
-		box-shadow: 0 1px 3px $bg-accent, 0 1px 2px $bg-accent-18;
+		box-shadow: 0 1px 3px #E50914FF, 0 1px 2px #E509142D;
 		transform: scale(1.05);
 	}
 }
