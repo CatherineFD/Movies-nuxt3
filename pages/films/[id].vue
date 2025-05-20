@@ -2,6 +2,8 @@
 import { useAsyncData } from "#app";
 import {apiFilms} from "~/utils/api/films";
 import {formatterAge, formatterObjectToArray} from "~/utils/formatter";
+import FilmAwardsCard from "~/components/FilmAwardsCard.vue";
+import SwiperCard from "~/components/SwiperCard.vue";
 
 const route = useRoute();
 
@@ -10,18 +12,21 @@ const filmsApi = apiFilms($api)
 const id = computed(() => route.params.id as string);
 
 const { data } = await useAsyncData('filmWithExtras', async () => {
-	const [film, awards, images] = await Promise.all([
+	const [film, awards, images, similars] = await Promise.all([
 		filmsApi.getById(id.value),
 		filmsApi.getByIdAward(id.value),
-		filmsApi.getByIdImages(id.value)
+		filmsApi.getByIdImages(id.value),
+		filmsApi.getByIdSimilar(id.value),
 	]);
 
-	return { film, awards, images };
+	return { film, awards, images, similars };
 });
 
 const film = computed(() => data.value?.film);
-const awards = computed(() => data.value?.awards);
+const awards = computed(() => data.value?.awards.items);
+const awardShow = computed(() => awards.value?.slice(0, 3));
 const images = computed(() => data.value?.images.items);
+const similars = computed(() => data.value?.similars.items);
 // const showFullDescription = ref<boolean>(false);
 </script>
 
@@ -90,6 +95,27 @@ const images = computed(() => data.value?.images.items);
 					:images-film="images ?? []"
 			/>
 		</div>
+
+		<div class="s-films__description">
+			<h2 class="s-films__title">Награды</h2>
+		</div>
+
+		<div class="s-films__awards">
+			<div
+					v-for="award in awardShow"
+					:key="award.name"
+			>
+				<film-awards-card :award="award"/>
+			</div>
+		</div>
+
+		<div class="s-films__description">
+			<h2 class="s-films__title">Похожие</h2>
+		</div>
+
+		<div>
+			<swiper-card :cards="similars ?? []"/>
+		</div>
 	</section>
 </template>
 
@@ -157,6 +183,14 @@ $b: '.s-films';
 		line-height: 1.2;
 		margin-top: rem(20px);
 		margin-bottom: rem(40px);
+	}
+
+	&__awards {
+		font-size: rem(20px);
+
+		img	{
+			max-height: rem(300px);
+		}
 	}
 }
 

@@ -4,6 +4,12 @@ const toRem = (px: number, base = 16): string => `${px / base}rem`;
 
 export default <Partial<Config>>{
 	theme: {
+		screens: {
+			xs: '320px',
+			mob: '360px',
+			desk: '431px',
+			wide: '1921px',
+		},
 		fontFamily: {
 			base: ['Geologica', 'Arial', 'arial', 'helvetica', 'sans-serif'],
 		},
