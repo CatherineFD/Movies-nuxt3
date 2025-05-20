@@ -1,4 +1,4 @@
-@use 'assets/styles/base/mixins/fonts' as *;
+@use '../includes/mixins/fonts' as *;
 @include font-face('Geologica', '/fonts/Geologica/Geologica-Light', 300, normal);
 @include font-face('Geologica', '/fonts/Geologica/Geologica-Regular', 400, normal);
 @include font-face('Geologica', '/fonts/Geologica/Geologica-Bold', 700, normal);

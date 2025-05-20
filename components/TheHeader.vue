@@ -53,7 +53,6 @@ watch(search, () => {
 
 	&__logo-link {
 		font-size: rem(26px);
-		padding: rem(10px);
 		transition: all 0.3s ease-out;
 	}
 }

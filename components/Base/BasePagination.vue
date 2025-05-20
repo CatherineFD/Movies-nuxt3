@@ -23,8 +23,8 @@ const model = defineModel<number>();
 $b: '.base-pagination';
 
 #{$b} {
-	padding-top: rem(30px) !important;
-	padding-bottom: rem(30px) !important;
+	//padding-top: rem(30px) !important;
+	//padding-bottom: rem(30px) !important;
 
 	 &__list {
 		 justify-content: center;

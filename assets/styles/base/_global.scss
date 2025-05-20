@@ -1,0 +1,67 @@
+@use '/assets/styles/includes/index' as *;
+
+html {
+  font-size: #{$root-font-size}px;
+  font-family: "Geologica", Helvetica, Arial, sans-serif !important;
+  text-align: left;
+  background: $bg-main;
+  color: $text-main;
+  background-size: cover;
+  min-height: 100vh;
+  height: 100%;
+
+  @include desktop {
+    $min-screen-width: 1200;
+    $default-screen-width: 1920;
+    $default-value: $root-font-size;
+    $min-value: #{$min-screen-width * $root-font-size / $default-screen-width};
+
+    @include css-lock($min-value, $default-value, $min-screen-width, $default-screen-width);
+  }
+
+  @include low-desktop {
+    $default-screen-width: 992;
+    $max-screen-width: 1199;
+    $default-value: $root-font-size;
+    $max-value: #{$max-screen-width * $default-value / $default-screen-width};
+
+    @include css-lock($default-value, $max-value, $default-screen-width, $max-screen-width);
+  }
+
+  @include tablet {
+    $default-screen-width: 768;
+    $max-screen-width: 991;
+    $default-value: $root-font-size;
+    $max-value: #{$max-screen-width * $default-value / $default-screen-width};
+
+    @include css-lock( $default-value, $max-value, $default-screen-width, $max-screen-width);
+  }
+
+  @include mobile {
+    $min-screen-width: 360;
+    $default-screen-width: 564;
+    $max-screen-width: 767;
+    $default-value: $root-font-size;
+    $min-value: #{$min-screen-width * $default-value / $default-screen-width};
+    $max-value: #{$max-screen-width * $default-value / $default-screen-width};
+
+    @include css-lock-full($min-value, $default-value, $max-value, $min-screen-width, $default-screen-width, $max-screen-width);
+  }
+}
+
+body {
+  //font-family: "Geologica", Helvetica, Arial, sans-serif !important;
+  //@apply font-base;
+  color: $text-main;
+  background: $bg-main;
+  border-radius: rem(12px);
+}
+
+.app-loading-indicator {
+  background: linear-gradient(
+                  135deg,
+                  $bg-accent 0%,
+                  $bg-accent-18 50%,
+                  $text-main 100%
+  ) !important;
+}

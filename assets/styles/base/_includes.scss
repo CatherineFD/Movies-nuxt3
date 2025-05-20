@@ -1,8 +1,10 @@
-@import "mixins/includes";
-@import "supports/normalize";
-//@import "supports/reset";
-@import "setting";
+@import "../includes/mixins/includes";
+@import "../includes/supports/normalize";
+@import "../includes/supports/reset";
+@import "../includes/setting";
 @import "fonts";
 @import "utils";
 @import "animations";
 @import "scrollbar";
+
+
