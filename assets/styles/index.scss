@@ -1,15 +1,22 @@
-@tailwind base;
-@tailwind utilities;
-
-@layer base {
-  @import 'base/fonts';
-  @import 'base/global';
-  @import "base/scrollbar";
-}
-
-@layer utilities {
-  @import 'utilities/container';
-  @import 'utilities/img';
-}
-
-@layer components {}
+@import 'base/fonts';
+@import 'base/global';
+@import "base/scrollbar";
+@import 'utilities/container';
+@import 'utilities/img';
+//
+//
+//@tailwind base;
+//@tailwind utilities;
+//
+//@layer base {
+//  @import 'base/fonts';
+//  @import 'base/global';
+//  @import "base/scrollbar";
+//}
+//
+//@layer utilities {
+//  @import 'utilities/container';
+//  @import 'utilities/img';
+//}
+//
+//@layer components {}

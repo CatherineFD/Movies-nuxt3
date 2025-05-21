@@ -27,6 +27,7 @@ export default defineNuxtConfig({
   },
   css: [
     '@/assets/css/main.css',
+    '@/assets/styles/index.scss',
   ],
   app: {
     head: {
@@ -49,7 +50,7 @@ export default defineNuxtConfig({
     css: {
       preprocessorOptions: {
         scss: {
-          additionalData: `@import '@/assets/styles/index.scss';`,
+          additionalData: '',
         },
       },
     },
