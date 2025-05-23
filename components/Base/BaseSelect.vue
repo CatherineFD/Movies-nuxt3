@@ -21,7 +21,7 @@ const model = defineModel<string>();
 				variant="outline"
 				:ui="{
 					base: 'ui-select__btn',
-					leading: 'my-class'
+					itemLabel: 'my-class'
 				}"
 		/>
 	</div>

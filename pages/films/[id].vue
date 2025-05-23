@@ -27,7 +27,6 @@ const awards = computed(() => data.value?.awards.items);
 const awardShow = computed(() => awards.value?.slice(0, 3));
 const images = computed(() => data.value?.images.items);
 const similars = computed(() => data.value?.similars.items);
-// const showFullDescription = ref<boolean>(false);
 </script>
 
 <template>
