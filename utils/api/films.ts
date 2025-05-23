@@ -1,10 +1,11 @@
-import type {IFilms, IFilm, IFilmImages} from '@/types/films';
+import type {IFilms, IFilm, IFilmImages, IAwards, IAwardsRequest, ISimilarRequest} from '@/types/films';
 import type { IRequestFilter } from '@/types/sort';
 
 export const apiFilms = (api: typeof $fetch) => ({
 	getById: (id: string) => api<IFilm>(`/films/${id}`),
-	getByIdAward: (id: string) => api<IFilm>(`/films/${id}/awards`),
+	getByIdAward: (id: string) => api<IAwardsRequest>(`/films/${id}/awards`),
 	getByIdImages: (id: string) => api<IFilmImages>(`/films/${id}/images?type=STILL&page=1`),
+	getByIdSimilar: (id: string) => api<ISimilarRequest>(`/films/${id}/similars`),
 	get: () => api<IFilms>('/films'),
 	getFilteredFilms: (
 		idCountry: string = '',

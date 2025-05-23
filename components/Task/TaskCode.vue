@@ -116,7 +116,7 @@ $b: '.task-copy';
 
 	&__show {
 		font-size: rem(12px);
-		color: $bg-accent;
+		@apply text-accent;
 		display: flex;
 		align-items: center;
 		position: absolute;
@@ -152,7 +152,7 @@ $b: '.task-copy';
 	}
 
 	&__text {
-		color: $bg-accent;
+		@apply bg-accent;
 		font-size: rem(12px);
 		padding: rem(10px);
 	}

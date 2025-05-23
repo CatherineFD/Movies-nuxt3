@@ -81,3 +81,48 @@ export interface IFilterRequest {
 	yearFrom: number,
 	yearTo: number,
 }
+
+export interface IAwardsRequest {
+	total: number,
+	items: IAwards[]
+}
+
+export interface IAwards {
+	name: string,
+	win: boolean,
+	imageUrl: string,
+	nominationName: string,
+	year: number,
+	persons?: IAwardsPerson[]
+}
+
+export interface IAwardsPerson {
+	kinopoiskId: number,
+	webUrl?: string,
+	nameRu?: string,
+	nameEn?: string,
+	sex?: string,
+	posterUrl?: string,
+	growth?: number,
+	birthday?: string,
+	death?: string,
+	age?: number,
+	birthplace?: string,
+	deathplace?: string,
+	profession?: string,
+}
+
+export interface ISimilarRequest {
+	total: number,
+	items: ISimilar[]
+}
+
+export interface ISimilar {
+	filmId: 301,
+	nameRu: string,
+	nameEn: string,
+	nameOriginal: string,
+	posterUrl: string,
+	posterUrlPreview: string,
+	relationType: string,
+}

@@ -53,10 +53,9 @@ $b: '.task-item';
 
 #{$b} {
 	position: relative;
-	border: 1px solid $bg-accent;
+	border: 1px solid #E50914;
 	padding: rem(20px);
-	box-shadow: 0 1px 10px $bg-accent,
-	0 1px 5px $bg-accent-18;
+	box-shadow: 0 1px 3px #E50914FF, 0 1px 2px #E509142D;
 	border-radius: rem(15px);
 
 	&__icon {

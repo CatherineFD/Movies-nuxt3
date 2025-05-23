@@ -2,8 +2,37 @@ import type { Config } from 'tailwindcss'
 
 const toRem = (px: number, base = 16): string => `${px / base}rem`;
 
+const colors = {
+	blue: '#6495ED',
+	'dark-50': '#989FA1',
+	'dark-40': '#ADB2B4',
+	'dark-30': '#C1C5C7',
+	'dark-20': '#D6D8D9',
+	'dark-10': '#EAECEC',
+	'dark-05': '#F5F5F6',
+	error: '#FF5B37',
+	white: '#FFFFFF',
+	inherit: 'inherit',
+	current: 'currentColor',
+	transparent: 'transparent',
+	gray: '#F8F8F8',
+	blackBlue: '#33444A',
+	dark: '#0F0F0F',
+	accent: '#E50914',
+	'accent-18': '#E509142D',
+	light: '#F5F5F5',
+	'light-18': '#F5F5F5CC',
+};
+
 export default <Partial<Config>>{
 	theme: {
+		screens: {
+			xs: '320px',
+			mob: '360px',
+			desk: '431px',
+			wide: '1921px',
+		},
+		colors,
 		fontFamily: {
 			base: ['Geologica', 'Arial', 'arial', 'helvetica', 'sans-serif'],
 		},
@@ -23,12 +52,6 @@ export default <Partial<Config>>{
 			'8xl': [toRem(120), { lineHeight: toRem(126), fontWeight: 400 }],
 			'9xl': [toRem(180), { lineHeight: toRem(180), fontWeight: 400 }],
 			standard: [toRem(24), { lineHeight: toRem(24), fontWeight: 300 }],
-		},
-		colors: {
-			'bg-main': '#0F0F0F',
-			'bg-accent': '#E50914',
-			'bg-accent-18': '#E509142D',
-			'text-main': '#F5F5F5',
 		},
 	}
 }
