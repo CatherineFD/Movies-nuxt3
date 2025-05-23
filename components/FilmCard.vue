@@ -38,7 +38,7 @@ $b: '.film-card';
 #{$b} {
 	padding: rem(15px);
 	border: 1px $bg-accent solid;
-	@apply text-white;
+	color: $text-main;
 	transition: all 0.3s ease-out;
 
 	&:hover {

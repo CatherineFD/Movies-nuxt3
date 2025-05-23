@@ -49,7 +49,7 @@ $b: '.base-input';
 
 #{$b} {
 	input {
-		@apply text-dark;
+		color: $text-main;
 		font-size: rem(16px);
 		padding: rem(10px) rem(20px);
 		border-radius: rem(7px);
@@ -67,7 +67,7 @@ $b: '.base-input';
 	&__btn-clear {
 		width: rem(20px);
 		height: rem(20px);
-		@apply text-accent;
+		color: $bg-accent;
 		display: flex;
 
 		span {

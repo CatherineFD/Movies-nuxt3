@@ -46,7 +46,6 @@ const similars = computed(() => data.value?.similars.items);
 
 				<h3 class="s-films__subtitle">О фильме</h3>
 				<div>
-<!--					<film-card-detailed-info :title="''" :value="film?.countries"  />-->
 					<div class="s-films__detailed-info detailed-row">
 						<p class="detailed-row__name">Страна</p>
 
