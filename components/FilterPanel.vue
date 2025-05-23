@@ -13,7 +13,7 @@ const clearFilter = (): void => {
 </script>
 
 <template>
-<div class="filter-panel bg-green-200">
+<div class="filter-panel ">
 	<div>
 		<base-button @click="clearFilter">
 			Сбросить все
@@ -82,13 +82,13 @@ $b: '.filter-panel';
 	padding-top: rem(20px);
 	padding-left: rem(20px);
 	padding-right: rem(20px);
-	@apply bg-dark;
+	background: $bg-main;
 	z-index: 10;
 
 
 	&__content {
-		box-shadow: 0 1px 10px #E50914FF,
-		0 1px 5px #E509142D;
+		box-shadow: 0 1px 10px $bg-accent,
+		0 1px 5px $bg-accent-18;
 		border-radius: rem(15px);
 		font-size: rem(26px);
 		padding: rem(15px);

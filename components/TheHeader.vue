@@ -47,15 +47,11 @@ watch(search, () => {
 <style scoped lang="scss">
 .the-header {
 	padding: rem(20px) rem(40px);
-<<<<<<< HEAD
 	box-shadow: 0 1px 10px $bg-accent,
 	0 1px 5px $bg-accent-18;
 	display: flex;
 	justify-content: space-between;
-=======
-	box-shadow: 0 1px 3px #E50914FF, 0 1px 2px #E509142D;
->>>>>>> 5cbf6ade8317ea143e2da37725718236623723bf
-
+	
 	&__logo-link {
 		font-size: rem(26px);
 		transition: all 0.3s ease-out;

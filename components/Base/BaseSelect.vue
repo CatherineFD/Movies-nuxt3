@@ -36,13 +36,15 @@ $b: '.ui-select';
 	&__btn {
 		width: 100%;
 		font-size: rem(16px);
-		@apply text-light bg-white;
+		color: $text-main;
+		background: $bg-main;
 		padding: rem(10px) rem(20px);
 		border-radius: rem(7px);
+		border: 1px solid $bg-accent;
 		text-align: left;
 
 		.iconify {
-			@apply bg-accent;
+			background: $bg-accent;
 		}
 	}
 }
@@ -53,7 +55,7 @@ $b: '.ui-select';
 	padding: rem(5px) 0 rem(5px) rem(15px);
 
 	.iconify {
-		@apply bg-accent;
+		background: $bg-accent;
 		width: rem(20px);
 		height: rem(20px);
 		margin-right: rem(5px);

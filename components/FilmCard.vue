@@ -36,7 +36,7 @@ const redirectTo = computed(() => `/films/${props.infoFilm.kinopoiskId}`);
 $b: '.film-card';
 
 #{$b} {
-	//padding: rem(15px);
+	padding: rem(15px);
 	border: 1px #E50914FF solid;
 	@apply text-white;
 	transition: all 0.3s ease-out;
