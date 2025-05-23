@@ -42,7 +42,7 @@ $b: '.base-pagination';
 	}
 
 	[data-selected="true"] {
-		border-color: #E50914;
+		border-color: $bg-accent;
 	}
 
 	.iconify {

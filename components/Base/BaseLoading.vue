@@ -34,7 +34,7 @@ $b: '.base-loading';
 		width: 48px;
 		height: 48px;
 		border-radius: 50%;
-		border-bottom: 4px solid #E50914;
+		border-bottom: 4px solid $bg-accent;
 		border-left: 4px solid transparent;
 	}
 

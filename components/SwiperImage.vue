@@ -71,7 +71,7 @@ $b: '.swiper-image';
 		line-height: rem(60px);
 		padding-bottom: rem(10px);
 		margin-bottom: rem(30px);
-		border-bottom: 2px solid #E50914FF;
+		border-bottom: 2px solid $bg-accent;
 	}
 
 	&__slider {
@@ -104,12 +104,12 @@ $b: '.swiper-image';
 }
 
 .swiper-pagination-bullet-active {
-	@apply bg-accent;
+	background: $bg-accent;
 }
 
 .swiper-button-next,
 .swiper-button-prev {
-	@apply text-accent;
+	color: $bg-accent;
 	top: rem(-70px);
 
 	&::after {

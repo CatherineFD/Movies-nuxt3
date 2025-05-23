@@ -37,13 +37,13 @@ $b: '.film-card';
 
 #{$b} {
 	padding: rem(15px);
-	border: 1px #E50914FF solid;
+	border: 1px $bg-accent solid;
 	@apply text-white;
 	transition: all 0.3s ease-out;
 
 	&:hover {
 		transform: scale(1.02);
-		box-shadow: 0 1px 3px #E50914FF, 0 1px 2px #E509142D;
+		box-shadow: 0 1px 3px $bg-accent, 0 1px 2px $bg-accent-18;
 	}
 
 	&__img {
