@@ -22,8 +22,7 @@ watch(search, () => {
 
 <template>
 	<header
-			class=" u-block-container the-header
-				w-full z-10 flex relative rounded-sm justify-between"
+			class=" u-block-container the-header w-full z-10 relative rounded-sm"
 	>
 		 <NuxtLink
 				 class="the-header__logo-link text-lg uppercase cursor-pointer rounded-sm flex items-center"
@@ -50,10 +49,11 @@ watch(search, () => {
 	padding: rem(20px) rem(40px);
 	box-shadow: 0 1px 10px $bg-accent,
 	0 1px 5px $bg-accent-18;
+	display: flex;
+	justify-content: space-between;
 
 	&__logo-link {
 		font-size: rem(26px);
-		padding: rem(10px);
 		transition: all 0.3s ease-out;
 	}
 }

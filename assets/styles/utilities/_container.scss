@@ -1,0 +1,46 @@
+.u-block-container {
+  max-width: rem(1110px);
+  width: 100%;
+  margin-right: auto;
+  margin-left: auto;
+  margin-top: rem(20px);
+
+  @include low-desktop {
+    max-width: rem(690px);
+    margin-left: rem(190px);
+  }
+
+  @include tablet {
+    //max-width: rem(637px);
+    margin-left: rem(40px);
+    margin-right: rem(40px);
+  }
+
+  @include mobile {
+    max-width: rem(504px);
+    margin-left: rem(33px);
+    margin-right: rem(33px);
+  }
+}
+
+.u-title-main-blocks {
+  text-transform: uppercase;
+  font-size: rem(48px);
+  line-height: rem(65px);
+  letter-spacing: 0.1em;
+  font-weight: 300;
+  text-align: center;
+  margin-bottom: rem(100px);
+
+  span {
+    color: $gold-true;
+  }
+
+  @include tablet {
+    margin-bottom: rem(60px);
+  }
+
+  @include mobile {
+    line-height: rem(48px);
+  }
+}

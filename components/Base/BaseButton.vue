@@ -23,6 +23,7 @@ $b: '.base-button';
 	font-size: rem(16px);
 	border: 1px solid $bg-accent;
 	transition: all 0.3s ease-out;
+	border-radius: rem(12px);
 
 	&:hover {
 		box-shadow: 0 1px 3px $bg-accent, 0 1px 2px $bg-accent-18;

@@ -51,13 +51,22 @@ $b: '.ui-select';
 	font-size: rem(16px);
 	justify-content: space-between;
 	border-radius: rem(7px);
-	padding-left: rem(15px);
+	padding: rem(5px) 0 rem(5px) rem(15px);
 
 	.iconify {
 		background-color: $bg-accent;
 		width: rem(20px);
 		height: rem(20px);
 		margin-right: rem(5px);
+	}
+
+	span {
+		padding: 0;
+	}
+
+	&:focus-visible {
+		--tw-ring-color: $white-true;
+		outline: none;
 	}
 }
 
@@ -67,5 +76,9 @@ $b: '.ui-select';
 
 [data-dismissable-layer] {
 	border-radius: rem(7px);
+}
+
+[role="group"] {
+	padding: rem(10px);
 }
 </style>
