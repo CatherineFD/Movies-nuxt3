@@ -109,12 +109,11 @@ const similars = computed(() => data.value?.similars.items);
 			</div>
 		</div>
 
-		<div class="s-films__description">
-			<h2 class="s-films__title">Похожие</h2>
-		</div>
-
 		<div>
-			<swiper-card :cards="similars ?? []"/>
+			<swiper-card
+					:cards="similars ?? []"
+					:title="'Похожие'"
+			/>
 		</div>
 	</section>
 </template>
