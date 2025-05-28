@@ -90,7 +90,6 @@ $b: '.swiper-image';
 
 	picture {
 		width: 100%;
-		aspect-ratio: 798 / 533;
 	}
 }
 

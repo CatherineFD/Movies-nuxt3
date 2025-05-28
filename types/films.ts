@@ -1,7 +1,7 @@
-export interface IFilms {
+export interface IResponsePage<T> {
 	total: number,
 	totalPages: number,
-	items: IFilm[]
+	items: T[]
 }
 
 export interface IFilm {
@@ -52,12 +52,6 @@ export interface IFilm {
 	"completed": boolean,
 }
 
-export interface IFilmImages {
-	total: number,
-	totalPages: number,
-	items:  IImage[]
-}
-
 export interface IImage {
 	imageUrl: string,
 	previewUrl: string,
@@ -82,9 +76,9 @@ export interface IFilterRequest {
 	yearTo: number,
 }
 
-export interface IAwardsRequest {
+export interface IResponseArray<T> {
 	total: number,
-	items: IAwards[]
+	items: T[]
 }
 
 export interface IAwards {
@@ -94,6 +88,16 @@ export interface IAwards {
 	nominationName: string,
 	year: number,
 	persons?: IAwardsPerson[]
+}
+
+export interface ISimilar {
+	filmId: 301,
+	nameRu: string,
+	nameEn: string,
+	nameOriginal: string,
+	posterUrl: string,
+	posterUrlPreview: string,
+	relationType: string,
 }
 
 export interface IAwardsPerson {
@@ -110,19 +114,4 @@ export interface IAwardsPerson {
 	birthplace?: string,
 	deathplace?: string,
 	profession?: string,
-}
-
-export interface ISimilarRequest {
-	total: number,
-	items: ISimilar[]
-}
-
-export interface ISimilar {
-	filmId: 301,
-	nameRu: string,
-	nameEn: string,
-	nameOriginal: string,
-	posterUrl: string,
-	posterUrlPreview: string,
-	relationType: string,
 }
