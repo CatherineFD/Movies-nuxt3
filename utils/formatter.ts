@@ -13,8 +13,20 @@ interface IFormatterFilters {
 	genres: ISort[]
 }
 
-export function formatterRequestToDataFilters(requestCountries: IRequestFilter | undefined | null): IFormatterFilters {
-	if (!requestCountries) return {counties: [], genres: []};
+function isValidRequestFilter(input: unknown): input is IRequestFilter {
+	return (
+		input != null &&
+		typeof input === 'object' &&
+		Array.isArray((input as any).countries) &&
+		Array.isArray((input as any).genres)
+	);
+}
+
+export function formatterRequestToDataFilters(requestCountries: unknown): IFormatterFilters {
+
+	if (!isValidRequestFilter(requestCountries)) {
+		return { counties: [{ value: 'all', label: 'Все страны' }], genres: [{ value: 'all', label: 'Все жанры' }] };
+	}
 
 	const countries: ISort[] = [
 		{ value: 'all', label: 'Все страны' },

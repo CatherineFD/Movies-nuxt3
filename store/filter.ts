@@ -1,18 +1,8 @@
 import {defineStore} from 'pinia'
 import type {ISelectedFilter, IFilter} from '@/types/filter';
-import {Order, Type} from "@/types/filter";
+import {DEFAULT_FILTER} from "@/types/filter";
 import {apiFilms} from '@/utils/api/films';
 import {formatterRequestToDataFilters} from "~/utils/formatter";
-
-export const DEFAULT_FILTER: ISelectedFilter = {
-	country: 'all',
-	genres: 'all',
-	order: Order.YEAR,
-	type: Type.FILM,
-	rating: [0, 10],
-	years:[1920, 2050],
-	keyWord: '',
-};
 
 export const useFilterStore = defineStore('filter', () => {
 	const { $api } = useNuxtApp();
