@@ -1,5 +1,6 @@
-import type {IResponsePage, IFilm, IResponseArray, ISimilar, IImage, IAwards} from '@/types/films';
-import type { IRequestFilter } from '@/types/sort';
+import type { IFilm, ISimilar, IImage, IAwards} from '@/types/api/films/films';
+import type {IResponsePage, IResponseArray} from '@/types/api/response';
+import type { IRequestFilter } from '@/types/filter';
 
 export const apiFilms = (api: typeof $fetch) => ({
 	getById: (id: string) => api<IFilm>(`/films/${id}`),

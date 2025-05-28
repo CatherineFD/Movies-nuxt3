@@ -1,4 +1,4 @@
-import type {IRequestFilter, IRequestFilterCountry, ISort, IRequestFilterGenre} from '@/types/sort';
+import type {IRequestFilter, IRequestFilterCountry, ISort, IRequestFilterGenre} from '@/types/filter';
 
 export function formatterAge(age: string | undefined): string {
 	return age ? age.replace(/[a-zA-Z]+/, '') : '';

@@ -1,13 +1,14 @@
-import { defineStore } from 'pinia'
-import type {IFilter, ISelectedFilter} from "@/types/sort";
-import { apiFilms } from '@/utils/api/films';
+import {defineStore} from 'pinia'
+import type {ISelectedFilter, IFilter} from '@/types/filter';
+import {Order, Type} from "@/types/filter";
+import {apiFilms} from '@/utils/api/films';
 import {formatterRequestToDataFilters} from "~/utils/formatter";
 
 export const DEFAULT_FILTER: ISelectedFilter = {
 	country: 'all',
 	genres: 'all',
-	order: 'RATING',
-	type: 'FILM',
+	order: Order.YEAR,
+	type: Type.FILM,
 	rating: [0, 10],
 	years:[1920, 2050],
 	keyWord: '',
@@ -16,7 +17,6 @@ export const DEFAULT_FILTER: ISelectedFilter = {
 export const useFilterStore = defineStore('filter', () => {
 	const { $api } = useNuxtApp();
 	const filmsApi = apiFilms($api);
-	const router = useRouter();
 
 	const filterCurrent = ref<ISelectedFilter>(DEFAULT_FILTER);
 	const sortData = ref<IFilter>({

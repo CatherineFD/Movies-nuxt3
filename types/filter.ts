@@ -1,5 +1,3 @@
-import type {ISort} from "~/types/sort";
-
 export interface IFilter {
 	countries: ISort[],
 	genres: ISort[],
@@ -10,6 +8,11 @@ export interface IFilter {
 	yearFrom: number,
 	yearTo: number,
 	keyWord: string,
+}
+
+export interface ISort {
+	value: string,
+	label: string,
 }
 
 export enum Order {
@@ -46,66 +49,15 @@ export const DEFAULT_FILTER: ISelectedFilter = {
 	keyWord: '',
 };
 
-export class Filter implements IFilter{
-	countries: ISort[];
-	genres: ISort[];
-	order: ISort[];
-	type:  ISort[];
-	ratingFrom: number;
-	ratingTo: number;
-	yearFrom: number;
-	yearTo: number;
-	keyWord: string;
-
-	constructor() {
-		this.countries = [];
-		this.genres = [];
-		this.order = [
-			{value: 'RATING', label: 'По рейтингу'},
-			{value: 'NUM_VOTE', label: 'По количеству голосов'},
-			{value: 'YEAR', label: 'По году'}
-		];
-		this.type = [
-			{value: 'FILM', label: 'Фильм'},
-			{value: 'TV_SHOW', label: 'Тв шоу'},
-			{value: 'TV_SERIES', label: 'Сериал'},
-			{value: 'MINI_SERIES', label: 'Мини-сериал'},
-			{value: 'ALL', label: 'Сбросить'},
-		];
-		this.ratingFrom = 0;
-		this.ratingTo = 10;
-		this.yearFrom = 1000;
-		this.yearTo = 3000;
-		this.keyWord = 'word';
-	}
+export interface IRequestFilter {
+	genres: IRequestFilterGenre[],
+	countries: IRequestFilterCountry[]
 }
 
-export class SelectedFilter {
-	country: string;
-	genres: string;
-	order: Order;
-	type: Type;
-	rating: [number, number];
-	years: [number, number];
-	keyWord: string;
+export interface IRequestFilterGenre {
+	id: number, genre: string
+}
 
-	constructor() {
-		this.country = DEFAULT_FILTER.country;
-		this.genres = DEFAULT_FILTER.genres;
-		this.order = DEFAULT_FILTER.order;
-		this.type = DEFAULT_FILTER.type;
-		this.rating = DEFAULT_FILTER.rating;
-		this.years = DEFAULT_FILTER.years;
-		this.keyWord = DEFAULT_FILTER.keyWord;
-	}
-
-	clearFilter() {
-		this.country = DEFAULT_FILTER.country;
-		this.genres = DEFAULT_FILTER.genres;
-		this.order = DEFAULT_FILTER.order;
-		this.type = DEFAULT_FILTER.type;
-		this.rating = DEFAULT_FILTER.rating;
-		this.years = DEFAULT_FILTER.years;
-		this.keyWord = DEFAULT_FILTER.keyWord;
-	}
+export interface IRequestFilterCountry {
+	id: number, country: string
 }

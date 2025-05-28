@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type {ISort} from "~/types/sort";
+import type {ISort} from "~/types/filter";
 
 const props = defineProps<{
 	options: ISort[]

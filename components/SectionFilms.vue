@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type {IFilm} from "~/types/films";
+import type {IFilm} from "~/types/api/films/films";
 const props = defineProps<{
 	films: IFilm[]
 }>();

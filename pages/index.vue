@@ -13,7 +13,7 @@
 
 <script setup lang="ts">
 import { apiFilms } from "~/utils/api/films";
-import type {IFilm} from "~/types/films";
+import type {IFilm} from "~/types/api/films/films";
 import {useFilterStore} from "~/store/filter";
 import debounce from 'debounce';
 

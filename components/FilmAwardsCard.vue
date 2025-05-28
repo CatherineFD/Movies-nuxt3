@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type {IAwards} from '@/types/films';
+import type {IAwards} from '@/types/api/films/films';
 const props = defineProps<{
 	award: IAwards
 }>();
