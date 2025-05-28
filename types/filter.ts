@@ -61,3 +61,42 @@ export interface IRequestFilterGenre {
 export interface IRequestFilterCountry {
 	id: number, country: string
 }
+
+export class RequestFilter {
+	idCountry: string = '';
+	idGenre: string = '';
+	order: string = '';
+	type: string = '';
+	ratingFrom: number = 0;
+	ratingTo: number = 10;
+	yearFrom: number = 1000;
+	yearTo: number = 3000;
+	keyWord: string = '';
+	page: number = 1;
+
+	constructor(data: ISelectedFilter, page: number) {
+		if (!data) {
+			this.idCountry = '';
+			this.idGenre = '';
+			this.order = '';
+			this.type = '';
+			this.ratingFrom = 0;
+			this.ratingTo = 10;
+			this.yearFrom = 1000;
+			this.yearTo = 3000;
+			this.keyWord = '';
+			this.page = 1;
+		}
+
+		this.idCountry = data.country === 'all' ? '' : data.country;
+		this.idGenre = data.genres === 'all' ? '' : data.genres;
+		this.order = data.order;
+		this.type = data.type;
+		this.ratingFrom = data.rating[0];
+		this.ratingTo = data.rating[1];
+		this.yearFrom = data.years[0];
+		this.yearTo = data.years[1];
+		this.keyWord = data.keyWord;
+		this.page = page;
+	}
+}

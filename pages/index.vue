@@ -15,6 +15,7 @@
 import { apiFilms } from "~/utils/api/films";
 import type {IFilm} from "~/types/api/films/films";
 import {useFilterStore} from "~/store/filter";
+import {RequestFilter} from '@/types/filter';
 import debounce from 'debounce';
 
 const { $api } = useNuxtApp();
@@ -30,18 +31,8 @@ const totalPage = ref<number>(1);
 
 const getFilteredFilms = ():void => {
 	start();
-	filmsApi.getFilteredFilms(
-				filter.value.country === 'all' ? '' : filter.value.country,
-				filter.value.genres === 'all' ? '' : filter.value.genres,
-				filter.value.order,
-				filter.value.type,
-				filter.value.rating[0],
-				filter.value.rating[1],
-				filter.value.years[0],
-				filter.value.years[1],
-				filter.value.keyWord,
-				page.value,
-	)
+	const data = new RequestFilter(filter.value, page.value);
+	filmsApi.getFilteredFilms(data)
 		.then(r => {
 			films.value = r.items;
 			totalPage.value = r.totalPages;
