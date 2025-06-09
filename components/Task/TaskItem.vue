@@ -3,9 +3,8 @@ interface ITaskProps {
 	title: string,
 	condition:string,
 	dataEntry: string,
-	dataOutput: string,
-	params: any[],
-	runFunction: (...args: any[]) => any;
+	dataOutput?: string,
+	resultFunction?: string;
 	code?: string,
 }
 const props = defineProps<ITaskProps>();
@@ -34,8 +33,8 @@ const showDetail = ref<boolean>(false);
 				<task-code :code="dataOutput"/>
 
 				<p class="task-item__title">Результат</p>
-				<task-code :code="runFunction(...params)"/>
-
+				<task-code :code="resultFunction"/>
+				
 				<p class="task-item__title">Решение</p>
 
 				<task-code
@@ -90,6 +89,7 @@ $b: '.task-item';
 		font-size: rem(16px);
 		line-height: rem(20px);
 		margin-bottom: rem(15px);
+		white-space: pre-wrap;
 	}
 
 	&__code {

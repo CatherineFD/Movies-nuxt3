@@ -94,20 +94,22 @@ const similars = computed(() => data.value?.similars.items);
 			/>
 		</div>
 
-		<div class="s-films__description">
-			<h2 class="s-films__title">Награды</h2>
-		</div>
+		<div v-if="awardShow && awardShow?.length > 0">
+			<div class="s-films__description">
+				<h2 class="s-films__title">Награды</h2>
+			</div>
 
-		<div class="s-films__awards">
-			<div
-					v-for="award in awardShow"
-					:key="award.name"
-			>
-				<film-awards-card :award="award"/>
+			<div class="s-films__awards">
+				<div
+						v-for="award in awardShow"
+						:key="award.name"
+				>
+					<film-awards-card :award="award"/>
+				</div>
 			</div>
 		</div>
 
-		<div>
+		<div v-if="similars && similars?.length > 0">
 			<swiper-card
 					:cards="similars ?? []"
 					:title="'Похожие'"

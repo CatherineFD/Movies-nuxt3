@@ -18,10 +18,10 @@
 				</div>
 			</div>
 
-			<div class="swiper-pagination swiper-card__pagination"></div>
+			<div class="swiper-pagination swiper-card__pagination"/>
 
-			<div class="swiper-button-prev"></div>
-			<div class="swiper-button-next"></div>
+			<div class="swiper-button-prev"/>
+			<div class="swiper-button-next"/>
 
 		</div>
 	</div>

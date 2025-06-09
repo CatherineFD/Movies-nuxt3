@@ -1,4 +1,4 @@
-export function topKFrequent(words: string[], k: number): string[] {
+export function topKFrequent(words: string[], k: number): string {
 	const map = new Map<string, number>();
 
 	words.forEach((item: string) => {
@@ -12,10 +12,10 @@ export function topKFrequent(words: string[], k: number): string[] {
 		return a[0].localeCompare(b[0]);
 	});
 
-	return sorted.slice(0,k).map((item) => item[0]);
+	return sorted.slice(0,k).map((item) => item[0]).join(', ');
 }
 
-export const  topKFrequentText = 'export function topKFrequent(words: string[], k: number): string[] {\n' +
+export const  topKFrequentText = 'export function topKFrequent(words: string[], k: number): string {\n' +
 	'\tconst map = new Map<string, number>();\n' +
 	'\n' +
 	'\twords.forEach((item: string) => {\n' +
@@ -29,5 +29,19 @@ export const  topKFrequentText = 'export function topKFrequent(words: string[], 
 	'\t\treturn a[0].localeCompare(b[0]);\n' +
 	'\t});\n' +
 	'\n' +
-	'\treturn sorted.slice(0,k).map((item) => item[0]);\n' +
+	'\treturn sorted.slice(0,k).map((item) => item[0]).join(\', \');\n' +
 	'}';
+
+export function minTransformOperations(s: string, t: string): string {
+	const maxLength = s.length > t.length ? s.length : t.length;
+	let countChange = 0;
+	for (let i = 0; i < maxLength; i++) {
+
+		countChange += s[i] !== t[i] ? 1 : 0;
+		console.log(s[i], t[i],  countChange);
+	}
+
+	return String(countChange);
+}
+
+export const minTransformOperationsText = 'export function minTransformOperations(s: string, t: string): number {';
