@@ -30,6 +30,7 @@ export const useFilterStore = defineStore('filter', () => {
 		yearTo: 3000,
 		keyWord: 'word',
 	});
+	//TODO getData, вместо useAsyncData, записывает сами данные в store
 
 	const { data } = useAsyncData('filters', () => filmsApi.getFilters())
 

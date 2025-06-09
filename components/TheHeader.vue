@@ -35,11 +35,17 @@ watch(search, () => {
 			 </span>
 		 </NuxtLink>
 
-		<base-input v-if="!isMainPage" v-model="search" :placeholder="'Поиск ...'">
-			<template #icon>
-				<IconSearch/>
-			</template>
-		</base-input>
+		<div class="flex items-center">
+			<base-input v-if="!isMainPage" v-model="search" :placeholder="'Поиск ...'">
+				<template #icon>
+					<IconSearch/>
+				</template>
+			</base-input>
+
+			<div class="the-header__menu">
+				<IconMenu/>
+			</div>
+		</div>
 
 	</header>
 </template>
@@ -51,10 +57,22 @@ watch(search, () => {
 	0 1px 5px $bg-accent-18;
 	display: flex;
 	justify-content: space-between;
+	align-items: center;
 	
 	&__logo-link {
 		font-size: rem(26px);
 		transition: all 0.3s ease-out;
+	}
+
+	&__menu {
+		width: rem(35px);
+		height: rem(35px);
+		margin-left: rem(10px);
+		transition: transform 0.3s ease-out;
+
+		&:hover {
+			transform: scale(1.05);
+		}
 	}
 }
 </style>
