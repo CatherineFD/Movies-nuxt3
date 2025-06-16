@@ -51,3 +51,16 @@ export interface IRequestFilterGenre {
 export interface IRequestFilterCountry {
 	id: number, country: string
 }
+
+export interface IRequestFilterFilms {
+	idCountry: string
+	idGenre: string
+	order: string
+	type: string
+	ratingFrom: number
+	ratingTo: number
+	yearFrom: number
+	yearTo: number
+	keyWord: string
+	page: number
+}
