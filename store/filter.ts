@@ -1,6 +1,6 @@
 import {defineStore} from 'pinia'
-import type {ISelectedFilter, IFilter} from '@/types/filter';
-import {DEFAULT_FILTER} from "@/types/filter";
+import type {ISelectedFilter, IFilter, IRequestFilter} from '@/types/filter';
+import {DEFAULT_FILTER} from "@/utils/constants";
 import {apiFilms} from '@/utils/api/films';
 import {formatterRequestToDataFilters} from "~/utils/formatter";
 
@@ -33,6 +33,14 @@ export const useFilterStore = defineStore('filter', () => {
 	//TODO getData, вместо useAsyncData, записывает сами данные в store
 
 	const { data } = useAsyncData('filters', () => filmsApi.getFilters())
+	const getFilter = (dataFilter: IRequestFilter) => {
+		const responseFilter = formatterRequestToDataFilters(dataFilter);
+		sortData.value = {
+			...sortData.value,
+			countries: [...responseFilter.counties],
+			genres: [...responseFilter.genres],
+		};
+	}
 
 	const clearFilter = () => {
 		filterCurrent.value = { ...DEFAULT_FILTER};
@@ -53,5 +61,6 @@ export const useFilterStore = defineStore('filter', () => {
 		filterCurrent,
 		sortData,
 		clearFilter,
+		getFilter
 	}
 })

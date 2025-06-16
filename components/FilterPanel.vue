@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import BaseSlider from "~/components/Base/BaseSlider.vue";
 import { useFilterStore } from '@/store/filter';
-import { DEFAULT_FILTER } from '@/types/filter';
+import { DEFAULT_FILTER } from '@/utils/constants';
 
 const store = useFilterStore();
 

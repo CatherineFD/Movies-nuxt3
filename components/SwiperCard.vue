@@ -5,17 +5,17 @@
 		<div ref="swiperEl" class="swiper swiper-card__element">
 			<div class="swiper-wrapper ">
 
-				<div
+				<NuxtLink
 						v-for="card in cards"
 						:key="card.filmId"
 						class="swiper-slide  swiper-card__slider"
-						@click="redirectToFilm(card.filmId)"
+						:to="redirectToFilm(card.filmId)"
 				>
 					<NuxtPicture
 							:src="card.posterUrl"
 							:img-attrs="{ class: 'u-img', placeholder: 'film' }"
 					/>
-				</div>
+				</NuxtLink>
 			</div>
 
 			<div class="swiper-pagination swiper-card__pagination"/>
@@ -63,9 +63,7 @@ onMounted(() => {
 	}
 });
 
-const redirectToFilm = (id: number) => {
-	router.push({path: `/films/${id}`});
-};
+const redirectToFilm = (id: number) => `/films/${id}`;
 </script>
 
 <style lang="scss">

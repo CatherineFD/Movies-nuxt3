@@ -1,9 +1,10 @@
 <script setup lang="ts">
+import FilmAwardsCard from "~/components/FilmAwardsCard.vue";
+import SwiperCard from "~/components/SwiperCard.vue";
 import { useAsyncData } from "#app";
 import {apiFilms} from "~/utils/api/films";
 import {formatterAge, formatterObjectToArray} from "~/utils/formatter";
-import FilmAwardsCard from "~/components/FilmAwardsCard.vue";
-import SwiperCard from "~/components/SwiperCard.vue";
+
 
 const route = useRoute();
 
