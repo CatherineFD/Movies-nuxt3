@@ -29,14 +29,25 @@ export enum Type {
 	FILM = 'FILM',
 }
 
-export interface ISelectedFilter {
+interface IBaseSelect {
 	country: string,
 	genres: string,
 	order: Order,
 	type:  Type,
+	keyWord: string,
+}
+
+export interface ISelectedFilter extends IBaseSelect{
 	rating: [number, number],
 	years: [number, number],
-	keyWord: string,
+}
+
+export interface IRequestFilterFilms {
+	ratingFrom: number,
+	ratingTo: number,
+	yearFrom: number,
+	yearTo: number,
+	page: number,
 }
 
 export interface IRequestFilter {
@@ -52,15 +63,4 @@ export interface IRequestFilterCountry {
 	id: number, country: string
 }
 
-export interface IRequestFilterFilms {
-	idCountry: string
-	idGenre: string
-	order: string
-	type: string
-	ratingFrom: number
-	ratingTo: number
-	yearFrom: number
-	yearTo: number
-	keyWord: string
-	page: number
-}
+

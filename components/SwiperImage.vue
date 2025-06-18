@@ -2,7 +2,7 @@
 	<div class="swiper-image">
 		<div class="swiper-image__title">{{title}}</div>
 
-		<div ref="swiperEl" class="swiper">
+		<div ref="swiperElement" class="swiper">
 			<div class="swiper-wrapper ">
 
 				<div
@@ -16,12 +16,10 @@
 				</div>
 			</div>
 
-			<div class="swiper-pagination swiper-image__pagination"/>
+			<div ref="paginationEl" class="swiper-pagination swiper-image__pagination"/>
 
-			<div class="swiper-button-prev"/>
-			<div class="swiper-button-next"/>
-
-			<div class="swiper-scrollbar"/>
+			<div ref="btnPrevEl" class="swiper-button-prev"/>
+			<div ref="btnNextEl" class="swiper-button-next"/>
 		</div>
 	</div>
 </template>
@@ -34,12 +32,16 @@ import 'swiper/css/navigation';
 import 'swiper/css/pagination';
 import type {IImage} from "~/types/api/films/films";
 
-const props = defineProps<{
+defineProps<{
 	imagesFilm: IImage[],
 	title: string,
 }>();
 
-const swiperEl = ref<HTMLElement>();
+const swiperEl = useTemplateRef<HTMLElement>('swiperElement');
+const paginationEl = useTemplateRef<HTMLElement>('paginationEl');
+const swiperBtnNextEl = useTemplateRef<HTMLElement>('btnNextEl');
+const swiperBtnPrevEl = useTemplateRef<HTMLElement>('btnPrevEl');
+
 let swiper;
 
 onMounted(() => {
@@ -47,13 +49,14 @@ onMounted(() => {
 		swiper = new Swiper(swiperEl.value, {
 			modules: [Navigation, Pagination],
 			spaceBetween: 10,
+			autoHeight: true,
 			pagination: {
-				el: '.swiper-pagination',
+				el: paginationEl.value,
 				clickable: true,
 			},
 			navigation: {
-				nextEl: '.swiper-button-next',
-				prevEl: '.swiper-button-prev',
+				nextEl: swiperBtnNextEl.value,
+				prevEl: swiperBtnPrevEl.value,
 			},
 		});
 	}
@@ -65,6 +68,7 @@ $b: '.swiper-image';
 
 #{$b} {
 	overflow: hidden;
+	user-select: none;
 
 	&__title {
 		font-size: rem(50px);

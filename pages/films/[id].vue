@@ -89,13 +89,6 @@ const similars = computed(() => data.value?.similars.items);
 		</div>
 
 		<div>
-			<base-swiper
-					:title="'Кадры со съемок'"
-					:images="images ?? []"
-			/>
-		</div>
-
-		<div>
 			<swiper-image
 					:title="'Кадры со съемок'"
 					:images-film="images ?? []"

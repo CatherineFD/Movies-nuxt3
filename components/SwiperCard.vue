@@ -2,7 +2,7 @@
 	<div class="swiper-card">
 		<div class="swiper-card__title">{{title}}</div>
 
-		<div ref="swiperEl" class="swiper swiper-card__element">
+		<div ref="swiperElement" class="swiper swiper-card__element">
 			<div class="swiper-wrapper ">
 
 				<NuxtLink
@@ -18,10 +18,10 @@
 				</NuxtLink>
 			</div>
 
-			<div class="swiper-pagination swiper-card__pagination"/>
+			<div ref="paginationEl" class="swiper-pagination swiper-card__pagination"/>
 
-			<div class="swiper-button-prev"/>
-			<div class="swiper-button-next"/>
+			<div ref="btnPrevEl" class="swiper-button-prev"/>
+			<div ref="btnNextEl" class="swiper-button-next"/>
 
 		</div>
 	</div>
@@ -35,14 +35,16 @@ import 'swiper/css/navigation';
 import 'swiper/css/pagination';
 import type {ISimilar} from "~/types/api/films/films";
 
-const props = defineProps<{
+defineProps<{
 	cards: ISimilar[],
 	title: string,
 }>();
 
-const router = useRouter();
+const swiperEl = useTemplateRef<HTMLElement>('swiperElement');
+const paginationEl = useTemplateRef<HTMLElement>('paginationEl');
+const swiperBtnNextEl = useTemplateRef<HTMLElement>('btnNextEl');
+const swiperBtnPrevEl = useTemplateRef<HTMLElement>('btnPrevEl');
 
-const swiperEl = ref<HTMLElement>();
 let swiper;
 
 onMounted(() => {
@@ -52,12 +54,12 @@ onMounted(() => {
 			spaceBetween: 10,
 			slidesPerView: 4,
 			pagination: {
-				el: '.swiper-pagination',
+				el: paginationEl.value,
 				clickable: true,
 			},
 			navigation: {
-				nextEl: '.swiper-button-next',
-				prevEl: '.swiper-button-prev',
+				nextEl: swiperBtnNextEl.value,
+				prevEl: swiperBtnPrevEl.value,
 			},
 		});
 	}
@@ -71,6 +73,7 @@ $b: '.swiper-card';
 
 #{$b} {
 	overflow-x: hidden;
+	user-select: none;
 
 	&__element {
 		 overflow: visible;
