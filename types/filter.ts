@@ -42,7 +42,7 @@ export interface ISelectedFilter extends IBaseSelect{
 	years: [number, number],
 }
 
-export interface IRequestFilterFilms {
+export interface IRequestFilterFilms extends IBaseSelect{
 	ratingFrom: number,
 	ratingTo: number,
 	yearFrom: number,

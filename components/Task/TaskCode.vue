@@ -111,7 +111,7 @@ $b: '.task-copy';
 		line-height: rem(20px);
 		display: flex;
 		margin-bottom: rem(15px);
-		white-space: pre-line;
+		white-space: pre;
 	}
 
 	&__show {

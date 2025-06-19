@@ -42,8 +42,8 @@ const filmsRequest = computed(() => {
 	const data = filter.value;
 
 	return {
-		idCountry: data.country === 'all' ? '' : data.country,
-		idGenre: data.genres === 'all' ? '' : data.genres,
+		country: data.country === 'all' ? '' : data.country,
+		genres: data.genres === 'all' ? '' : data.genres,
 		order: data.order,
 		type: data.type,
 		ratingFrom: data.rating[0],

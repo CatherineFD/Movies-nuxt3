@@ -9,6 +9,6 @@ export const apiFilms = (api: typeof $fetch) => ({
 	getByIdSimilar: (id: string) => api<IResponseArray<ISimilar>>(`/films/${id}/similars`),
 	get: () => api<IResponsePage<IFilm>>('/films'),
 	getFilteredFilms: (data: IRequestFilterFilms) =>
-		api<IResponsePage<IFilm>>(`/films?countries=${data.country}&genres=${data.genre}&order=${data.order}&type=${data.type}&ratingFrom=${data.ratingFrom}&ratingTo=${data.ratingTo}&yearFrom=${data.yearFrom}&yearTo=${data.yearTo}&keyword=${data.keyWord}&page=${data.page}`),
+		api<IResponsePage<IFilm>>(`/films?countries=${data.country}&genres=${data.genres}&order=${data.order}&type=${data.type}&ratingFrom=${data.ratingFrom}&ratingTo=${data.ratingTo}&yearFrom=${data.yearFrom}&yearTo=${data.yearTo}&keyword=${data.keyWord}&page=${data.page}`),
 	getFilters: () => api<IRequestFilter>('films/filters'),
 })

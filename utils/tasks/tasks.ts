@@ -32,16 +32,30 @@ export const  topKFrequentText = 'export function topKFrequent(words: string[], 
 	'\treturn sorted.slice(0,k).map((item) => item[0]).join(\', \');\n' +
 	'}';
 
-export function minTransformOperations(s: string, t: string): string {
-	const maxLength = s.length > t.length ? s.length : t.length;
-	let countChange = 0;
-	for (let i = 0; i < maxLength; i++) {
+export function twoSum(nums: number[], target: number): string {
+	const resultMap = new Map();
 
-		countChange += s[i] !== t[i] ? 1 : 0;
-		console.log(s[i], t[i],  countChange);
+	for (let i = 0; i < nums.length; i++) {
+		if (resultMap.has(target - nums[i])) {
+			return String([resultMap.get(target - nums[i]), i]);
+		} else {
+			resultMap.set(nums[i], i);
+		}
 	}
 
-	return String(countChange);
+	return '';
 }
 
-export const minTransformOperationsText = 'export function minTransformOperations(s: string, t: string): number {';
+export const twoSumText = 'export function twoSum(nums: number[], target: number): [number, number] {\n' +
+	'\tconst resultMap = new Map();\n' +
+	'\n' +
+	'\tfor (let i = 0; i < nums.length; i++) {\n' +
+	'\t\tif (resultMap.has(target - nums[i])) {\n' +
+	'\t\t\treturn [resultMap.get(target - nums[i]), i];\n' +
+	'\t\t} else {\n' +
+	'\t\t\tresultMap.set(nums[i], i);\n' +
+	'\t\t}\n' +
+	'\t}\n' +
+	'\n' +
+	'\treturn \'\';\n' +
+	'}';
