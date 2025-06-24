@@ -45,11 +45,18 @@ const paginationEl = useTemplateRef<HTMLElement>('paginationEl');
 const swiperBtnNextEl = useTemplateRef<HTMLElement>('btnNextEl');
 const swiperBtnPrevEl = useTemplateRef<HTMLElement>('btnPrevEl');
 
-let swiper;
+const swiperInstance = shallowRef<Swiper | null>();
+
+const destroySlider = () => {
+	swiperInstance.value?.destroy();
+	swiperInstance.value = null;
+};
+
+const redirectToFilm = (id: number) => `/films/${id}`;
 
 onMounted(() => {
 	if (swiperEl.value) {
-		swiper = new Swiper(swiperEl.value, {
+		swiperInstance.value = new Swiper(swiperEl.value, {
 			modules: [Navigation, Pagination],
 			spaceBetween: 10,
 			slidesPerView: 4,
@@ -65,7 +72,9 @@ onMounted(() => {
 	}
 });
 
-const redirectToFilm = (id: number) => `/films/${id}`;
+onBeforeUnmount(() => {
+	destroySlider();
+});
 </script>
 
 <style lang="scss">

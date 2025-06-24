@@ -80,7 +80,7 @@ $b: '.task-copy';
 	padding: rem(15px);
 
 	&_hide {
-		max-height: rem(60px);
+		//max-height: rem(60px);
 		overflow: hidden;
 		transition: max-height 0.3s ease;
 	}

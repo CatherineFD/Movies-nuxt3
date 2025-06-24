@@ -40,8 +40,4 @@ export const firstUniqueWordText = 'export function firstUniqueWord(str: string)
 	'\treturn \'\';\n' +
 	'}';
 
-export function longestUniqueSubstring(s: string): string {
-	
 
-	return '';
-}

@@ -42,11 +42,16 @@ const paginationEl = useTemplateRef<HTMLElement>('paginationEl');
 const swiperBtnNextEl = useTemplateRef<HTMLElement>('btnNextEl');
 const swiperBtnPrevEl = useTemplateRef<HTMLElement>('btnPrevEl');
 
-let swiper;
+const swiperInstance = shallowRef<Swiper | null>();
+
+const destroySlider = () => {
+	swiperInstance.value?.destroy();
+	swiperInstance.value = null;
+};
 
 onMounted(() => {
 	if (swiperEl.value) {
-		swiper = new Swiper(swiperEl.value, {
+		swiperInstance.value = new Swiper(swiperEl.value, {
 			modules: [Navigation, Pagination],
 			spaceBetween: 10,
 			autoHeight: true,
@@ -60,6 +65,10 @@ onMounted(() => {
 			},
 		});
 	}
+});
+
+onBeforeUnmount(() => {
+	destroySlider();
 });
 </script>
 

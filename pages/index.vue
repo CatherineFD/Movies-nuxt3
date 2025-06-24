@@ -15,7 +15,9 @@
 import {useFilterStore} from "~/store/filter";
 import { apiFilms } from "~/utils/api/films";
 import debounce from 'debounce';
+import { watchDebounced } from '@vueuse/core'
 import type {IFilm} from "~/types/api/films/films";
+
 
 const { $api } = useNuxtApp();
 const filmsApi = apiFilms($api);
@@ -70,18 +72,37 @@ const getFilteredFilms = ():void => {
 		})
 };
 
-const debouncedGetFilteredFilms = debounce(() => {
-	if (disableRequest.value) return;
-	getFilteredFilms();
-}, 1000);
+// const debouncedGetFilteredFilms = debounce(() => {
+// 	if (disableRequest.value) return;
+// 	getFilteredFilms();
+// }, 1000);
+//
+// watch(filmsRequest, (oldValue, newValue) => {
+//
+// 	if (oldValue.page === newValue.page) {
+// 		page.value = 1;
+// 	}
+// 	debouncedGetFilteredFilms();
+// }, {deep: true});
 
-watch(filmsRequest, (oldValue, newValue) => {
+watchDebounced(
+		filmsRequest,
+		() => {
+			if (disableRequest.value) return;
 
-	if (oldValue.page === newValue.page) {
-		page.value = 1;
-	}
-	debouncedGetFilteredFilms();
-}, {deep: true});
+			if (filmsRequest.value.page === page.value) {
+				page.value = 1;
+			}
+
+			getFilteredFilms();
+		},
+		{
+			debounce: 1000,
+			maxWait: 1500,
+			deep: true,
+			immediate: false,
+		}
+)
 </script>
 
 <style scoped lang="scss"></style>
